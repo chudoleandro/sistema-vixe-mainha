@@ -27,6 +27,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; }
+        section[id^="cat-"] { scroll-margin-top: 20px; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #fef3c7; }
         ::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 4px; }
@@ -260,6 +261,43 @@
         let qtdDetalhe = 1;
         const TAXA_ENTREGA = 6.00;
 
+        function rolarParaCategoria(catId, botaoClicado = null) {
+            const alvo = document.getElementById(catId);
+            if (!alvo) return;
+
+            document.querySelectorAll('#barra-categorias-topo button[data-cat-target]').forEach(btn => {
+                btn.classList.remove('bg-red-600', 'text-white', 'border-red-600');
+                btn.classList.add('bg-white/90', 'text-red-700', 'border-red-200');
+            });
+
+            const btnAtivo = botaoClicado || document.querySelector(`#barra-categorias-topo button[data-cat-target="${catId}"]`);
+            if (btnAtivo) {
+                btnAtivo.classList.remove('bg-white/90', 'text-red-700', 'border-red-200');
+                btnAtivo.classList.add('bg-red-600', 'text-white', 'border-red-600');
+                btnAtivo.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+
+            const y = alvo.getBoundingClientRect().top + window.scrollY - 16;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+
+        function obterPrecoNumericoPrato(prato) {
+            if (!prato || prato.aPartirDe || prato.preco === null || prato.preco === undefined || prato.preco === '') {
+                return 0;
+            }
+            const valor = parseFloat(prato.preco);
+            return isNaN(valor) ? 0 : valor;
+        }
+
+        function formatarPrecoExibicaoPrato(prato, somaAdicionais = 0) {
+            const temAPartirDe = Boolean(prato && prato.aPartirDe) || prato?.preco === null || prato?.preco === undefined || prato?.preco === '';
+            if (temAPartirDe) {
+                return somaAdicionais > 0 ? `A partir de + R$ ${somaAdicionais.toFixed(2)}` : 'A partir de';
+            }
+            const precoBase = obterPrecoNumericoPrato(prato);
+            return `R$ ${(precoBase + somaAdicionais).toFixed(2)}`;
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const firebaseConfig = {
                 apiKey: "AIzaSyA93ArzBuKseUDxhSxPpExh2LaWo-hm_Mw",
@@ -456,15 +494,15 @@
 
                 if (navTopo) {
                     navTopo.innerHTML += `
-                        <a href="#${catId}" class="bg-white/90 hover:bg-red-600 text-red-700 hover:text-white px-4 py-1.5 rounded-full text-xs font-extrabold tracking-tight whitespace-nowrap transition shadow-sm border border-red-200 backdrop-blur-sm">
+                        <button type="button" data-cat-target="${catId}" onclick="rolarParaCategoria('${catId}', this)" class="bg-white/90 hover:bg-red-600 text-red-700 hover:text-white px-4 py-1.5 rounded-full text-xs font-extrabold tracking-tight whitespace-nowrap transition shadow-sm border border-red-200 backdrop-blur-sm cursor-pointer">
                             ${cat}
-                        </a>
+                        </button>
                     `;
                 }
 
                 let pratosHtml = '';
                 pratos.forEach(p => {
-                    const precoPrato = Number(p.preco || 0);
+                    const precoTexto = formatarPrecoExibicaoPrato(p);
                     pratosHtml += `
                         <div onclick="abrirDetalhePrato('${String(p.id)}')" class="bg-white p-3.5 rounded-2xl shadow-sm border border-amber-200/70 flex space-x-3 items-center hover:border-red-500 hover:shadow-md cursor-pointer transition group relative">
                             <img src="${p.fotoUrl || 'https://via.placeholder.com/100'}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover flex-shrink-0 border border-amber-100">
@@ -472,7 +510,7 @@
                                 <h3 class="font-extrabold text-slate-900 text-xs sm:text-sm truncate group-hover:text-red-600 transition">${p.nome}</h3>
                                 <p class="text-[10px] sm:text-xs text-slate-500 line-clamp-2 mt-0.5 leading-snug">${p.descricao || 'Clique para ver detalhes do prato.'}</p>
                                 <div class="flex justify-between items-center mt-2.5">
-                                    <span class="font-black text-emerald-600 text-xs sm:text-sm">R$ ${precoPrato.toFixed(2)}</span>
+                                    <span class="font-black text-emerald-600 text-xs sm:text-sm">${precoTexto}</span>
                                     <span class="bg-amber-50 group-hover:bg-red-50 text-amber-950 group-hover:text-red-600 font-extrabold px-2.5 py-1 rounded-lg text-[10px] border border-amber-200/60 transition">Ver Mais ➔</span>
                                 </div>
                             </div>
@@ -521,7 +559,7 @@
             if (elImg) elImg.src = p.fotoUrl || 'https://via.placeholder.com/300';
             if (elNome) elNome.innerText = p.nome || '';
             if (elDesc) elDesc.innerText = p.descricao || '';
-            if (elPreco) elPreco.innerText = `R$ ${Number(p.preco || 0).toFixed(2)}`;
+            if (elPreco) elPreco.innerText = formatarPrecoExibicaoPrato(p);
             if (elQtd) elQtd.innerText = qtdDetalhe;
             if (elObs) elObs.value = '';
 
@@ -610,18 +648,25 @@
             if (!pratoAtual) return;
 
             let qtdItem = parseInt(window.qtdDetalhe || qtdDetalhe) || 1;
-            let precoUnit = Number(pratoAtual.preco || 0);
+            let precoBase = obterPrecoNumericoPrato(pratoAtual);
+            let somaAdicionaisUnit = 0;
 
             document.querySelectorAll('[id^="qtd-adicional-"]').forEach(span => {
                 const qtdAd = parseInt(span.innerText) || 0;
                 const precoAd = parseFloat(span.getAttribute('data-preco')) || 0;
-                precoUnit += qtdAd * precoAd;
+                somaAdicionaisUnit += qtdAd * precoAd;
             });
 
-            const totalGeral = precoUnit * qtdItem;
             const btnTotal = document.getElementById('btn-total-item-modal');
             if (btnTotal) {
-                btnTotal.innerText = `R$ ${totalGeral.toFixed(2)}`;
+                const temAPartirDe = Boolean(pratoAtual.aPartirDe) || pratoAtual.preco === null || pratoAtual.preco === undefined || pratoAtual.preco === '';
+                if (temAPartirDe) {
+                    const totalAdicionais = somaAdicionaisUnit * qtdItem;
+                    btnTotal.innerText = totalAdicionais > 0 ? `A partir de + R$ ${totalAdicionais.toFixed(2)}` : 'A partir de';
+                } else {
+                    const totalGeral = (precoBase + somaAdicionaisUnit) * qtdItem;
+                    btnTotal.innerText = `R$ ${totalGeral.toFixed(2)}`;
+                }
             }
         }
 
@@ -658,7 +703,7 @@
             if (obsPrato) desc.push(`Obs: ${obsPrato}`);
 
             const obsFinal = desc.length > 0 ? `(${desc.join(' | ')})` : '';
-            const precoBase = Number(pratoAtual.preco || 0);
+            const precoBase = obterPrecoNumericoPrato(pratoAtual);
             const precoFinal = precoBase + somaAd;
             const qtdDesejada = parseInt(window.qtdDetalhe || qtdDetalhe) || 1;
             

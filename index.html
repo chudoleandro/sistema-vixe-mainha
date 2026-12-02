@@ -132,9 +132,12 @@
                                 <span class="menu-text">Controle de Estoque</span>
                             </button>
 
-                            <button onclick="mudarAba('caixa')" id="btn-caixa" title="Caixa & Financeiro" class="menu-item w-full flex items-center space-x-2.5 px-2.5 py-2 rounded-lg text-xs font-medium transition-all group text-slate-400 hover:bg-slate-900 hover:text-slate-200">
-                                <svg class="w-4 h-4 text-slate-400 group-hover:text-red-500 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                <span class="menu-text">Caixa & Financeiro</span>
+                            <button onclick="mudarAba('caixa')" id="btn-caixa" title="Caixa & Financeiro" class="menu-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-all group text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                                <div class="flex items-center space-x-2.5">
+                                    <svg class="w-4 h-4 text-slate-400 group-hover:text-red-500 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span class="menu-text">Caixa & Financeiro</span>
+                                </div>
+                                <span id="badge-alerta-vencimento" class="hidden bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[8px] font-bold px-1.5 py-0.5 rounded-full menu-badge">!</span>
                             </button>
                         </div>
                     </div>
@@ -163,7 +166,11 @@
                 <div>
                     <h2 id="titulo-topo" class="text-lg font-bold text-slate-900 tracking-tight">Visao Geral / Dashboard</h2>
                 </div>
-                <div class="flex items-center space-x-2.5">
+                <div class="flex items-center space-x-2.5 flex-wrap gap-1">
+                    <button onclick="mudarAba('caixa')" id="alerta-vencimento-topo" class="hidden bg-amber-50 border border-amber-300 text-amber-800 hover:bg-amber-100 px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center space-x-1 animate-pulse cursor-pointer transition">
+                        <span>⏰</span>
+                        <span id="alerta-vencimento-topo-txt">Vencimento em ate 3 dias</span>
+                    </button>
                     <div id="alerta-estoque-topo" class="hidden bg-rose-50 border border-rose-200 text-rose-700 px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center space-x-1 animate-pulse">
                         <svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                         <span>Estoque Critico</span>
@@ -340,8 +347,17 @@
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-bold text-slate-600 mb-1">Preco de Venda (R$) *</label>
-                                    <input type="number" step="0.01" id="online-preco" placeholder="18.00" class="w-full border border-slate-300 p-2 rounded-lg text-[11px]" required>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <label id="label-online-preco" for="online-preco" class="block text-[10px] font-bold text-slate-600">Preco de Venda (R$) *</label>
+                                        <label class="inline-flex items-center gap-1 text-[10px] font-bold text-sky-700 cursor-pointer select-none">
+                                            <input type="checkbox" id="online-a-partir-de" onchange="alternarPrecoAPartirDe('online')" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+                                            <span>A partir de</span>
+                                        </label>
+                                    </div>
+                                    <input type="number" step="0.01" min="0" id="online-preco" placeholder="18.00" class="w-full border border-slate-300 p-2 rounded-lg text-[11px]" required>
+                                    <div id="aviso-online-a-partir-de" class="hidden w-full border border-dashed border-sky-300 bg-sky-50 text-sky-800 p-2 rounded-lg text-[11px] font-semibold">
+                                        Exibirá: "A partir de"
+                                    </div>
                                 </div>
                                 <div>
                                     <label class="block text-[10px] font-bold text-slate-600 mb-1">Tamanho / Porcao *</label>
@@ -389,7 +405,7 @@
                 <section id="tab-cardapio" class="hidden space-y-4">
                     <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
                         <h3 class="text-xs font-bold text-slate-900 mb-2.5">Cadastrar Novo Produto ou Prato</h3>
-                        <form onsubmit="salvarPrato(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                        <form onsubmit="salvarPrato(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-start">
                             <input type="text" id="prato-nome" placeholder="Nome (Ex: Cuscuz Recheado)" class="border border-slate-300 p-2 rounded-lg text-[11px]" required>
                             <select id="prato-categoria" class="border border-slate-300 p-2 rounded-lg text-[11px] bg-white">
                                 <option value="Cuscuz">Cuscuz</option>
@@ -398,7 +414,19 @@
                                 <option value="Bebida">Bebida</option>
                             </select>
                             <input type="text" id="prato-tamanho" placeholder="Tamanho (P, M, G, 350ml)" class="border border-slate-300 p-2 rounded-lg text-[11px]" required>
-                            <input type="number" step="0.01" id="prato-preco" placeholder="Preco de Venda (R$)" class="border border-slate-300 p-2 rounded-lg text-[11px]" required>
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between">
+                                    <label id="label-prato-preco" for="prato-preco" class="text-[10px] font-bold text-slate-600">Preco (R$) *</label>
+                                    <label class="inline-flex items-center gap-1 text-[10px] font-bold text-sky-700 cursor-pointer select-none">
+                                        <input type="checkbox" id="prato-a-partir-de" onchange="alternarPrecoAPartirDe('prato')" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+                                        <span>A partir de</span>
+                                    </label>
+                                </div>
+                                <input type="number" step="0.01" min="0" id="prato-preco" placeholder="Preco de Venda (R$)" class="w-full border border-slate-300 p-2 rounded-lg text-[11px]" required>
+                                <div id="aviso-prato-a-partir-de" class="hidden w-full border border-dashed border-sky-300 bg-sky-50 text-sky-800 p-2 rounded-lg text-[11px] font-semibold">
+                                    Exibirá: "A partir de"
+                                </div>
+                            </div>
                             <button type="submit" class="bg-red-600 text-white p-2 rounded-lg font-semibold hover:bg-red-700 transition shadow-md shadow-red-600/20 text-[11px]">+ Cadastrar</button>
                         </form>
                     </div>
@@ -492,11 +520,27 @@
                                 </div>
 
                                 <div class="bg-red-50/60 p-3 rounded-lg border border-red-200/80">
-                                    <label class="block text-[11px] font-bold text-red-900 mb-1.5">🍲 Selecionar Marmita</label>
-                                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
-                                        <select id="pdv-select-marmita" class="md:col-span-2 border border-red-300 p-2 rounded-lg text-[11px] bg-white"></select>
-                                        <input type="number" id="pdv-qtd-marmita" value="1" min="1" class="border border-red-300 p-2 rounded-lg text-[11px] bg-white">
-                                        <button type="button" onclick="adicionarItemPorSelect('pdv-select-marmita', 'pdv-qtd-marmita')" class="bg-red-600 text-white p-2 rounded-lg font-semibold hover:bg-red-700 transition shadow-sm text-[11px]">+ Add Marmita</button>
+                                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+                                        <label class="block text-[11px] font-bold text-red-900">🍲 Selecionar Marmita</label>
+                                        <span class="text-[10px] font-semibold text-red-700">Valores padrao: P R$ 24,00 • M R$ 27,00 • G R$ 30,00</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                                        <select id="pdv-select-marmita" class="md:col-span-4 border border-red-300 p-2 rounded-lg text-[11px] bg-white"></select>
+                                        <div class="md:col-span-6 grid grid-cols-3 gap-1.5">
+                                            <div class="bg-white border border-red-300 rounded-lg px-2 py-1 flex items-center justify-between gap-1">
+                                                <span class="text-[11px] font-extrabold text-red-900">P</span>
+                                                <input type="number" id="pdv-qtd-marmita-p" min="0" placeholder="0" title="Quantidade tamanho P (R$ 24,00)" class="w-12 border border-red-200 rounded px-1.5 py-0.5 text-[11px] font-bold text-center text-slate-800 bg-red-50/40 focus:outline-none focus:border-red-500">
+                                            </div>
+                                            <div class="bg-white border border-red-300 rounded-lg px-2 py-1 flex items-center justify-between gap-1">
+                                                <span class="text-[11px] font-extrabold text-red-900">M</span>
+                                                <input type="number" id="pdv-qtd-marmita-m" min="0" placeholder="0" title="Quantidade tamanho M (R$ 27,00)" class="w-12 border border-red-200 rounded px-1.5 py-0.5 text-[11px] font-bold text-center text-slate-800 bg-red-50/40 focus:outline-none focus:border-red-500">
+                                            </div>
+                                            <div class="bg-white border border-red-300 rounded-lg px-2 py-1 flex items-center justify-between gap-1">
+                                                <span class="text-[11px] font-extrabold text-red-900">G</span>
+                                                <input type="number" id="pdv-qtd-marmita-g" min="0" placeholder="0" title="Quantidade tamanho G (R$ 30,00)" class="w-12 border border-red-200 rounded px-1.5 py-0.5 text-[11px] font-bold text-center text-slate-800 bg-red-50/40 focus:outline-none focus:border-red-500">
+                                            </div>
+                                        </div>
+                                        <button type="button" onclick="adicionarMarmitaPorSelect()" class="md:col-span-2 bg-red-600 text-white p-2 rounded-lg font-semibold hover:bg-red-700 transition shadow-sm text-[11px]">+ Add Marmita</button>
                                     </div>
                                 </div>
 
@@ -622,13 +666,28 @@
 
                 <!-- CAIXA -->
                 <section id="tab-caixa" class="hidden space-y-4">
+                    <!-- PAINEL DE LEMBRETE DE VENCIMENTO (3 DIAS ANTES) -->
+                    <div id="banner-lembrete-vencimentos" class="hidden bg-amber-50 border-2 border-amber-300 p-4 rounded-xl shadow-sm space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-lg">⏰</span>
+                                <div>
+                                    <h3 class="text-xs font-extrabold text-amber-950">Lembrete de Despesas a Prazo (Vencem em ate 3 dias ou Vencidas)</h3>
+                                    <p id="resumo-lembrete-vencimentos" class="text-[10px] text-amber-800 font-medium">Confira as faturas/contas proximas do vencimento para efetuar o pagamento.</p>
+                                </div>
+                            </div>
+                            <span id="badge-qtd-lembretes" class="bg-amber-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">0 pendentes</span>
+                        </div>
+                        <div id="lista-lembrete-vencimentos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 pt-1"></div>
+                    </div>
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">Faturamento Bruto (Hoje)</p>
                             <h3 id="caixa-bruto" class="text-lg font-extrabold text-emerald-600 mt-0.5 truncate">R$ 0,00</h3>
                         </div>
                         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">Despesas Registradas (Hoje)</p>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">Despesas Pagas (Hoje)</p>
                             <h3 id="caixa-despesas" class="text-lg font-extrabold text-rose-600 mt-0.5 truncate">R$ 0,00</h3>
                         </div>
                         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 overflow-hidden">
@@ -636,8 +695,8 @@
                             <h3 id="caixa-lucro" class="text-lg font-extrabold text-slate-900 mt-0.5 truncate">R$ 0,00</h3>
                         </div>
                         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">Taxas de Entrega (Hoje)</p>
-                            <h3 id="caixa-taxas" class="text-lg font-extrabold text-indigo-600 mt-0.5 truncate">R$ 0,00</h3>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate">A Pagar Agendado (Pendente)</p>
+                            <h3 id="caixa-agendado-pendente" class="text-lg font-extrabold text-amber-600 mt-0.5 truncate">R$ 0,00</h3>
                         </div>
                     </div>
 
@@ -661,19 +720,90 @@
                         </div>
                     </div>
 
-                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-                        <h3 class="text-xs font-bold text-slate-900 mb-2.5">Lancar Despesa / Saida de Caixa (Hoje)</h3>
-                        <form onsubmit="lancarDespesa(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                            <input type="text" id="desp-desc" placeholder="Descricao (Ex: Compra de Carnes)" class="border border-slate-300 p-2 rounded-lg text-[11px]" required>
-                            <input type="number" step="0.01" id="desp-valor" placeholder="Valor (R$)" class="border border-slate-300 p-2 rounded-lg text-[11px]" required>
-                            <select id="desp-cat" class="border border-slate-300 p-2 rounded-lg text-[11px] bg-white">
-                                <option value="Insumos">Insumos / Alimentos</option>
-                                <option value="Embalagens">Embalagens</option>
-                                <option value="Motoboy">Motoboy</option>
-                                <option value="Outros">Outros</option>
-                            </select>
-                            <button type="submit" class="bg-rose-600 text-white p-2 rounded-lg font-semibold hover:bg-rose-700 transition text-[11px]">Registrar Despesa</button>
+                    <!-- LANCAR DESPESA A VISTA OU AGENDADA A PRAZO (CARTAO / FATURA) -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-900">💳 Lancar Despesa / Agendar Despesa a Prazo (Fatura / Cartao)</h3>
+                                <p class="text-[10px] text-slate-500">Se for a prazo/cartao com data de vencimento, o sistema avisa 3 dias antes e permite marcar como PAGO quando quitar.</p>
+                            </div>
+                            <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">Aviso automatico: 3 dias antes</span>
+                        </div>
+
+                        <form onsubmit="lancarDespesa(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-end">
+                            <div class="lg:col-span-2">
+                                <label class="block text-[10px] font-bold text-slate-600 mb-1">Descricao da Despesa *</label>
+                                <input type="text" id="desp-desc" placeholder="Ex: Compra Mercado Cartao / Fatura" class="w-full border border-slate-300 p-2 rounded-lg text-[11px]" required>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-600 mb-1">Valor (R$) *</label>
+                                <input type="number" step="0.01" min="0.01" id="desp-valor" placeholder="150.00" class="w-full border border-slate-300 p-2 rounded-lg text-[11px]" required>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-600 mb-1">Categoria</label>
+                                <select id="desp-cat" class="w-full border border-slate-300 p-2 rounded-lg text-[11px] bg-white">
+                                    <option value="Insumos">Insumos / Alimentos</option>
+                                    <option value="Embalagens">Embalagens</option>
+                                    <option value="Cartao / Fatura">Cartao / Fatura</option>
+                                    <option value="Motoboy">Motoboy</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-600 mb-1">Condicao / Vencimento</label>
+                                <select id="desp-modalidade" onchange="alternarCampoVencimentoDespesa()" class="w-full border border-slate-300 p-2 rounded-lg text-[11px] bg-white">
+                                    <option value="A_VISTA">Pago Hoje (A Vista)</option>
+                                    <option value="A_PRAZO">Agendar a Prazo (Vencimento)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <button type="submit" id="btn-submit-despesa" class="w-full bg-rose-600 text-white p-2 rounded-lg font-bold hover:bg-rose-700 transition text-[11px] shadow-md">Registrar Despesa</button>
+                            </div>
+
+                            <div id="box-vencimento-despesa" class="hidden sm:col-span-2 lg:col-span-6 bg-indigo-50/80 border border-indigo-200 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-indigo-900 mb-1">Data de Vencimento / Pagamento da Fatura *</label>
+                                    <input type="date" id="desp-vencimento" class="w-full border border-indigo-300 p-2 rounded-lg text-[11px] bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-indigo-900 mb-1">Meio / Referencia (Opcional)</label>
+                                    <input type="text" id="desp-meio" placeholder="Ex: Cartao Nubank / Parcela 1/3" class="w-full border border-indigo-300 p-2 rounded-lg text-[11px] bg-white">
+                                </div>
+                                <div class="text-[10px] text-indigo-800 font-semibold">
+                                    🔔 O sistema exibira alerta <strong>3 dias antes</strong> de <span id="preview-vencimento-3dias" class="underline">a data escolhida</span> e liberara o botao <strong>Marcar como Pago</strong>.
+                                </div>
+                            </div>
                         </form>
+                    </div>
+
+                    <!-- TABELA DE DESPESAS AGENDADAS A PRAZO (PENDENTES E PAGAS) -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="p-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-900">📅 Despesas Agendadas a Prazo (Cartao / Faturas / Boletos)</h3>
+                                <p class="text-[10px] text-slate-500">Acompanhe o vencimento, receba aviso 3 dias antes e clique em "Marcar como Pago" assim que quitar.</p>
+                            </div>
+                            <div class="flex items-center space-x-1.5">
+                                <button type="button" onclick="setFiltroAgendadas('TODAS')" id="btn-filtro-ag-TODAS" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 text-white">Todas</button>
+                                <button type="button" onclick="setFiltroAgendadas('PENDENTE')" id="btn-filtro-ag-PENDENTE" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">A Pagar</button>
+                                <button type="button" onclick="setFiltroAgendadas('PAGO')" id="btn-filtro-ag-PAGO" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Pagas</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-500 text-[10px] font-bold uppercase tracking-wider">
+                                        <th class="px-3 py-2 border-b border-slate-200">Vencimento</th>
+                                        <th class="px-3 py-2 border-b border-slate-200">Descricao / Referencia</th>
+                                        <th class="px-3 py-2 border-b border-slate-200">Categoria</th>
+                                        <th class="px-3 py-2 border-b border-slate-200">Valor</th>
+                                        <th class="px-3 py-2 border-b border-slate-200">Status / Lembrete</th>
+                                        <th class="px-3 py-2 border-b border-slate-200 text-center">Acoes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabela-despesas-agendadas" class="text-[11px] divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
                     </div>
 
                     <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
@@ -736,9 +866,18 @@
                 <label class="block text-[10px] font-bold text-slate-600 mb-1">Tamanho:</label>
                 <input type="text" id="edit-tamanho" class="w-full border border-slate-300 p-2 rounded-lg text-[11px]">
             </div>
-            <div>
-                <label class="block text-[10px] font-bold text-slate-600 mb-1">Preco (R$):</label>
-                <input type="number" step="0.01" id="edit-preco" class="w-full border border-slate-300 p-2 rounded-lg text-[11px]">
+            <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                    <label id="label-edit-preco" for="edit-preco" class="block text-[10px] font-bold text-slate-600">Preco (R$):</label>
+                    <label class="inline-flex items-center gap-1 text-[10px] font-bold text-sky-700 cursor-pointer select-none">
+                        <input type="checkbox" id="edit-a-partir-de" onchange="alternarPrecoAPartirDe('edit')" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+                        <span>A partir de</span>
+                    </label>
+                </div>
+                <input type="number" step="0.01" min="0" id="edit-preco" class="w-full border border-slate-300 p-2 rounded-lg text-[11px]">
+                <div id="aviso-edit-a-partir-de" class="hidden w-full border border-dashed border-sky-300 bg-sky-50 text-sky-800 p-2 rounded-lg text-[11px] font-semibold">
+                    Exibirá: "A partir de"
+                </div>
             </div>
             <div>
                 <label class="block text-[10px] font-bold text-slate-600 mb-1">Adicionais Vinculados:</label>
@@ -752,33 +891,31 @@
     </div>
 
     <!-- MODAL DE EDICAO DE ADICIONAL GLOBAL -->
-    <!-- Modal de Edição de Adicional -->
-<div id="modal-editar-adicional" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-4 shadow-xl">
-        <h3 class="font-bold text-slate-800 text-sm">Editar Adicional</h3>
-        
-        <!-- ID Oculto -->
-        <input type="hidden" id="edit-ad-id">
+    <div id="modal-editar-adicional" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-4 shadow-xl">
+            <h3 class="font-bold text-slate-800 text-sm">Editar Adicional</h3>
+            
+            <input type="hidden" id="edit-ad-id">
 
-        <div>
-            <label class="block text-[10px] font-bold text-slate-500 uppercase">Grupo / Título</label>
-            <input type="text" id="edit-ad-titulo" class="w-full border border-slate-300 p-2 rounded-lg text-xs">
-        </div>
-        <div>
-            <label class="block text-[10px] font-bold text-slate-500 uppercase">Nome do Adicional</label>
-            <input type="text" id="edit-ad-nome" class="w-full border border-slate-300 p-2 rounded-lg text-xs">
-        </div>
-        <div>
-            <label class="block text-[10px] font-bold text-slate-500 uppercase">Preço (R$)</label>
-            <input type="number" step="0.01" id="edit-ad-preco" class="w-full border border-slate-300 p-2 rounded-lg text-xs">
-        </div>
+            <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase">Grupo / Título</label>
+                <input type="text" id="edit-ad-titulo" class="w-full border border-slate-300 p-2 rounded-lg text-xs">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase">Nome do Adicional</label>
+                <input type="text" id="edit-ad-nome" class="w-full border border-slate-300 p-2 rounded-lg text-xs">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase">Preço (R$)</label>
+                <input type="number" step="0.01" id="edit-ad-preco" class="w-full border border-slate-300 p-2 rounded-lg text-xs">
+            </div>
 
-        <div class="flex justify-end space-x-2 pt-2">
-            <button type="button" onclick="fecharModalEditarAdicional()" class="px-3 py-1.5 bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">Cancelar</button>
-            <button type="button" onclick="salvarEdicaoAdicionalGlobal()" class="px-3 py-1.5 bg-amber-600 text-white text-xs font-bold rounded-lg">Salvar Alterações</button>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button type="button" onclick="fecharModalEditarAdicional()" class="px-3 py-1.5 bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">Cancelar</button>
+                <button type="button" onclick="salvarEdicaoAdicionalGlobal()" class="px-3 py-1.5 bg-amber-600 text-white text-xs font-bold rounded-lg">Salvar Alterações</button>
+            </div>
         </div>
     </div>
-</div>
 
     <div id="comanda-impressao" class="hidden"></div>
 
@@ -790,12 +927,68 @@
         let estoque = JSON.parse(localStorage.getItem('mp_estoque')) || [];
         let pedidos = JSON.parse(localStorage.getItem('mp_pedidos')) || [];
         let caixa = JSON.parse(localStorage.getItem('mp_caixa')) || [];
+        let despesasAgendadas = JSON.parse(localStorage.getItem('mp_despesas_agendadas')) || [];
+        let filtroAgendadasAtual = 'TODAS';
         let bibliotecaAdicionais = JSON.parse(localStorage.getItem('mp_biblioteca_adicionais')) || [
             { id: 1, titulo: 'Turbine seu Prato', nome: 'Bacon Extra', preco: 4.00 },
             { id: 2, titulo: 'Turbine seu Prato', nome: 'Queijo Coalho Extra', preco: 5.00 },
             { id: 3, titulo: 'Bebidas Geladas', nome: 'Coca-Cola Lata 350ml', preco: 6.00 }
         ];
         let carrinho = [];
+
+        const PRECOS_PADRAO_MARMITA = {
+            P: 24.00,
+            M: 27.00,
+            G: 30.00
+        };
+
+        function obterPrecoMarmitaPorTamanho(item, tamanho) {
+            const tamNorm = String(tamanho || '').trim().toUpperCase();
+            if (!item.aPartirDe) {
+                const precoNum = parseFloat(item.preco);
+                if (!isNaN(precoNum) && precoNum > 0) {
+                    return precoNum;
+                }
+            }
+            if (Object.prototype.hasOwnProperty.call(PRECOS_PADRAO_MARMITA, tamNorm)) {
+                return PRECOS_PADRAO_MARMITA[tamNorm];
+            }
+            const precoFallback = parseFloat(item.preco);
+            return (!isNaN(precoFallback) && precoFallback > 0) ? precoFallback : 0;
+        }
+
+        function alternarPrecoAPartirDe(prefixo = 'online') {
+            const checkbox = document.getElementById(`${prefixo}-a-partir-de`);
+            const inputPreco = document.getElementById(`${prefixo}-preco`);
+            const labelPreco = document.getElementById(`label-${prefixo}-preco`);
+            const aviso = document.getElementById(`aviso-${prefixo}-a-partir-de`);
+
+            if (!checkbox || !inputPreco || !labelPreco || !aviso) return;
+
+            if (checkbox.checked) {
+                inputPreco.classList.add('hidden');
+                inputPreco.required = false;
+                inputPreco.value = '';
+                labelPreco.textContent = prefixo === 'prato' ? 'Preco' : (prefixo === 'edit' ? 'Preco:' : 'Preco de Venda');
+                aviso.classList.remove('hidden');
+            } else {
+                inputPreco.classList.remove('hidden');
+                inputPreco.required = (prefixo !== 'edit');
+                labelPreco.textContent = prefixo === 'prato' ? 'Preco (R$) *' : (prefixo === 'edit' ? 'Preco (R$):' : 'Preco de Venda (R$) *');
+                aviso.classList.add('hidden');
+            }
+        }
+
+        function formatarPrecoPrato(prato) {
+            if (prato && prato.aPartirDe) {
+                return 'A partir de';
+            }
+            const valor = parseFloat(prato && prato.preco);
+            if (isNaN(valor)) {
+                return 'A partir de';
+            }
+            return `R$ ${valor.toFixed(2)}`;
+        }
 
         const titulos = { 
             dashboard: 'Visao Geral / Dashboard', 
@@ -821,8 +1014,13 @@
             
             const savedConfig = localStorage.getItem('mp_firebase_config') || JSON.stringify(defaultKey, null, 2);
             document.getElementById('input-firebase-config').value = savedConfig;
+
+            const elVencInput = document.getElementById('desp-vencimento');
+            if (elVencInput) {
+                elVencInput.addEventListener('change', atualizarPreviewLembrete3Dias);
+            }
+            atualizarAlertasVencimento();
             
-            // Aguarda um pequeno instante para garantir que os scripts CDN externos do Head carreguem totalmente no WebView do PyQt
             setTimeout(() => {
                 try {
                     conectarFirebase(JSON.parse(savedConfig));
@@ -854,6 +1052,7 @@
                 sincronizarColecaoTempoReal('estoque', (dados) => { estoque = dados; localStorage.setItem('mp_estoque', JSON.stringify(estoque)); renderizarEstoque(); verificarAlertasEstoque(); });
                 sincronizarColecaoTempoReal('pedidos', (dados) => { pedidos = dados; localStorage.setItem('mp_pedidos', JSON.stringify(pedidos)); renderizarCozinha(); atualizarContadorCozinha(); atualizarDashboard(); });
                 sincronizarColecaoTempoReal('caixa', (dados) => { caixa = dados; localStorage.setItem('mp_caixa', JSON.stringify(caixa)); renderizarCaixa(); atualizarDashboard(); });
+                sincronizarColecaoTempoReal('despesasAgendadas', (dados) => { despesasAgendadas = dados; localStorage.setItem('mp_despesas_agendadas', JSON.stringify(despesasAgendadas)); atualizarAlertasVencimento(); renderizarCaixa(); });
                 sincronizarColecaoTempoReal('bibliotecaAdicionais', (dados) => { bibliotecaAdicionais = dados; localStorage.setItem('mp_biblioteca_adicionais', JSON.stringify(bibliotecaAdicionais)); renderizarBibliotecaAdicionais(); renderizarCheckboxesCadastroPrato(); });
 
                 console.log("Firebase conectado e sincronizado com sucesso!");
@@ -895,23 +1094,22 @@
         }
 
         function sincronizarColecaoTempoReal(nomeColecao, callback) {
-    if(!db) return;
-    
-    db.collection(nomeColecao).onSnapshot((snapshot) => {
-        let lista = [];
-        snapshot.forEach(doc => {
-            let item = doc.data();
-            item.id = doc.id; // 🔑 ESSENCIAL: Garante que o ID do Firebase vire o ID do objeto
-            lista.push(item);
-        });
-        
-        // Executa o callback passando a lista atualizada
-        callback(lista);
-        
-    }, (error) => {
-        console.error(`Erro ao sincronizar ${nomeColecao}:`, error);
-    });
-}
+            if(!db) return;
+            
+            db.collection(nomeColecao).onSnapshot((snapshot) => {
+                let lista = [];
+                snapshot.forEach(doc => {
+                    let item = doc.data();
+                    item.id = doc.id;
+                    lista.push(item);
+                });
+                
+                callback(lista);
+                
+            }, (error) => {
+                console.error(`Erro ao sincronizar ${nomeColecao}:`, error);
+            });
+        }
 
         function obterDataAtualStr(d = new Date()) {
             const dia = String(d.getDate()).padStart(2, '0');
@@ -920,11 +1118,263 @@
             return `${dia}/${mes}/${ano}`;
         }
 
+        function obterDataIsoHoje() {
+            const d = new Date();
+            const ano = d.getFullYear();
+            const mes = String(d.getMonth() + 1).padStart(2, '0');
+            const dia = String(d.getDate()).padStart(2, '0');
+            return `${ano}-${mes}-${dia}`;
+        }
+
+        function formatarDataIsoParaBr(dataIso) {
+            if (!dataIso || typeof dataIso !== 'string') return '';
+            const partes = dataIso.split('-');
+            if (partes.length !== 3) return dataIso;
+            return `${partes[2]}/${partes[1]}/${partes[0]}`;
+        }
+
+        function calcularDiasParaVencimento(dataIso) {
+            if (!dataIso) return null;
+            const partes = dataIso.split('-');
+            if (partes.length !== 3) return null;
+            const venc = new Date(parseInt(partes[0], 10), parseInt(partes[1], 10) - 1, parseInt(partes[2], 10));
+            const agora = new Date();
+            const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+            const diffMs = venc.getTime() - hoje.getTime();
+            return Math.round(diffMs / (1000 * 60 * 60 * 24));
+        }
+
+        function atualizarPreviewLembrete3Dias() {
+            const elVenc = document.getElementById('desp-vencimento');
+            const elPreview = document.getElementById('preview-vencimento-3dias');
+            if (!elVenc || !elPreview) return;
+            if (!elVenc.value) {
+                elPreview.textContent = 'a data escolhida';
+                return;
+            }
+            const partes = elVenc.value.split('-');
+            if (partes.length !== 3) return;
+            const vencDate = new Date(parseInt(partes[0], 10), parseInt(partes[1], 10) - 1, parseInt(partes[2], 10));
+            const alertaDate = new Date(vencDate.getFullYear(), vencDate.getMonth(), vencDate.getDate() - 3);
+            elPreview.textContent = `${obterDataAtualStr(alertaDate)} (venc. ${formatarDataIsoParaBr(elVenc.value)})`;
+        }
+
+        function alternarCampoVencimentoDespesa() {
+            const mod = document.getElementById('desp-modalidade')?.value || 'A_VISTA';
+            const box = document.getElementById('box-vencimento-despesa');
+            const inputVenc = document.getElementById('desp-vencimento');
+            const btn = document.getElementById('btn-submit-despesa');
+
+            if (mod === 'A_PRAZO') {
+                if (box) box.classList.remove('hidden');
+                if (inputVenc) {
+                    inputVenc.required = true;
+                    if (!inputVenc.value) {
+                        const d = new Date();
+                        d.setDate(d.getDate() + 7);
+                        const ano = d.getFullYear();
+                        const mes = String(d.getMonth() + 1).padStart(2, '0');
+                        const dia = String(d.getDate()).padStart(2, '0');
+                        inputVenc.value = `${ano}-${mes}-${dia}`;
+                    }
+                }
+                if (btn) btn.textContent = 'Agendar Despesa';
+                atualizarPreviewLembrete3Dias();
+            } else {
+                if (box) box.classList.add('hidden');
+                if (inputVenc) inputVenc.required = false;
+                if (btn) btn.textContent = 'Registrar Despesa';
+            }
+        }
+
+        function setFiltroAgendadas(filtro) {
+            filtroAgendadasAtual = filtro;
+            ['TODAS', 'PENDENTE', 'PAGO'].forEach(f => {
+                const b = document.getElementById(`btn-filtro-ag-${f}`);
+                if (!b) return;
+                if (f === filtro) {
+                    b.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 text-white';
+                } else {
+                    b.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+                }
+            });
+            renderizarDespesasAgendadas();
+        }
+
+        function atualizarAlertasVencimento() {
+            const pendentesUrgentes = (despesasAgendadas || []).filter(item => {
+                if (item.status === 'PAGO') return false;
+                const dias = calcularDiasParaVencimento(item.vencimento);
+                return dias !== null && dias <= 3;
+            });
+
+            const badgeMenu = document.getElementById('badge-alerta-vencimento');
+            const alertaTopo = document.getElementById('alerta-vencimento-topo');
+            const alertaTopoTxt = document.getElementById('alerta-vencimento-topo-txt');
+            const bannerCaixa = document.getElementById('banner-lembrete-vencimentos');
+            const listaBanner = document.getElementById('lista-lembrete-vencimentos');
+            const badgeQtd = document.getElementById('badge-qtd-lembretes');
+
+            if (pendentesUrgentes.length === 0) {
+                if (badgeMenu) badgeMenu.classList.add('hidden');
+                if (alertaTopo) alertaTopo.classList.add('hidden');
+                if (bannerCaixa) bannerCaixa.classList.add('hidden');
+                return;
+            }
+
+            if (badgeMenu) {
+                badgeMenu.textContent = String(pendentesUrgentes.length);
+                badgeMenu.classList.remove('hidden');
+            }
+            if (alertaTopo) {
+                if (alertaTopoTxt) {
+                    alertaTopoTxt.textContent = `${pendentesUrgentes.length} despesa(s) vencendo em ate 3 dias`;
+                }
+                alertaTopo.classList.remove('hidden');
+            }
+            if (bannerCaixa) {
+                bannerCaixa.classList.remove('hidden');
+            }
+            if (badgeQtd) {
+                badgeQtd.textContent = `${pendentesUrgentes.length} para pagar`;
+            }
+            if (listaBanner) {
+                listaBanner.innerHTML = '';
+                pendentesUrgentes.forEach(item => {
+                    const dias = calcularDiasParaVencimento(item.vencimento);
+                    let prazoLabel = `Vence em ${dias} dia(s)`;
+                    if (dias === 0) prazoLabel = 'VENCE HOJE!';
+                    else if (dias < 0) prazoLabel = `VENCIDA ha ${Math.abs(dias)} dia(s)!`;
+
+                    listaBanner.innerHTML += `
+                        <div class="bg-white border border-amber-300 rounded-lg p-2.5 flex items-center justify-between gap-2 shadow-xs">
+                            <div class="overflow-hidden">
+                                <p class="text-[10px] font-black text-rose-700 uppercase">${prazoLabel} (${formatarDataIsoParaBr(item.vencimento)})</p>
+                                <p class="text-[11px] font-bold text-slate-900 truncate">${item.descricao}</p>
+                                <p class="text-[11px] font-extrabold text-slate-800">R$ ${Number(item.valor || 0).toFixed(2)}</p>
+                            </div>
+                            <button type="button" onclick="marcarDespesaAgendadaComoPaga('${item.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-extrabold px-2.5 py-1.5 rounded-lg whitespace-nowrap transition shadow-xs">
+                                ✔ Pagar
+                            </button>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        function renderizarDespesasAgendadas() {
+            const tb = document.getElementById('tabela-despesas-agendadas');
+            if (!tb) return;
+            tb.innerHTML = '';
+
+            const listaOrdenada = [...(despesasAgendadas || [])].sort((a, b) => {
+                if (a.status !== b.status) {
+                    return a.status === 'PENDENTE' ? -1 : 1;
+                }
+                return String(a.vencimento || '').localeCompare(String(b.vencimento || ''));
+            });
+
+            const filtrados = listaOrdenada.filter(item => {
+                if (filtroAgendadasAtual === 'PENDENTE') return item.status !== 'PAGO';
+                if (filtroAgendadasAtual === 'PAGO') return item.status === 'PAGO';
+                return true;
+            });
+
+            if (filtrados.length === 0) {
+                tb.innerHTML = '<tr><td colspan="6" class="px-3 py-4 text-center text-slate-400 italic">Nenhuma despesa agendada encontrada neste filtro.</td></tr>';
+                return;
+            }
+
+            filtrados.forEach(item => {
+                const isPago = item.status === 'PAGO';
+                const dias = calcularDiasParaVencimento(item.vencimento);
+                let statusBadge = '';
+
+                if (isPago) {
+                    statusBadge = `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px] font-extrabold">✔ PAGO (${item.pagoEm || ''})</span>`;
+                } else if (dias !== null && dias < 0) {
+                    statusBadge = `<span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full text-[10px] font-extrabold">⚠️ VENCIDA (${Math.abs(dias)}d)</span>`;
+                } else if (dias !== null && dias <= 3) {
+                    statusBadge = `<span class="bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full text-[10px] font-extrabold">⏰ Vence em ${dias === 0 ? 'hoje' : dias + 'd'}</span>`;
+                } else {
+                    statusBadge = `<span class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full text-[10px] font-bold">📅 Agendado (${dias !== null ? dias + 'd' : ''})</span>`;
+                }
+
+                tb.innerHTML += `
+                    <tr class="hover:bg-slate-50 transition ${!isPago && dias !== null && dias <= 3 ? 'bg-amber-50/40' : ''}">
+                        <td class="px-3 py-2 font-bold text-slate-800 whitespace-nowrap">${formatarDataIsoParaBr(item.vencimento)}</td>
+                        <td class="px-3 py-2">
+                            <p class="font-bold text-slate-900">${item.descricao}</p>
+                            ${item.meio ? `<p class="text-[10px] text-slate-500">${item.meio}</p>` : ''}
+                        </td>
+                        <td class="px-3 py-2 text-slate-600">${item.categoria || 'Cartao / Fatura'}</td>
+                        <td class="px-3 py-2 font-extrabold text-slate-900 whitespace-nowrap">R$ ${Number(item.valor || 0).toFixed(2)}</td>
+                        <td class="px-3 py-2 whitespace-nowrap">${statusBadge}</td>
+                        <td class="px-3 py-2 text-center space-x-1 whitespace-nowrap">
+                            ${!isPago
+                                ? `<button type="button" onclick="marcarDespesaAgendadaComoPaga('${item.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg text-[10px] font-extrabold transition shadow-xs">✔ Marcar como Pago</button>`
+                                : `<span class="text-[10px] font-bold text-emerald-700">Quitada</span>`
+                            }
+                            <button type="button" onclick="excluirDespesaAgendada('${item.id}')" class="px-2 py-1 text-[10px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition">Excluir</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        async function marcarDespesaAgendadaComoPaga(id) {
+            const idStr = String(id);
+            const idx = (despesasAgendadas || []).findIndex(d => String(d.id) === idStr);
+            if (idx === -1) return alert('Despesa agendada nao encontrada.');
+
+            const item = despesasAgendadas[idx];
+            if (item.status === 'PAGO') return;
+
+            const hojeBr = obterDataAtualStr();
+            item.status = 'PAGO';
+            item.pagoEm = hojeBr;
+
+            const lancamentoCaixa = {
+                id: String(Date.now()),
+                data: new Date().toLocaleString('pt-BR'),
+                tipo: 'SAIDA',
+                descricao: `Pagamento Agendado: ${item.descricao}${item.meio ? ' (' + item.meio + ')' : ''} [Venc. ${formatarDataIsoParaBr(item.vencimento)}]`,
+                categoria: item.categoria || 'Cartao / Fatura',
+                valor: Number(item.valor || 0),
+                agendadaId: item.id
+            };
+
+            caixa.unshift(lancamentoCaixa);
+            salvarDadosLocal();
+            await salvarNoFirebase('despesasAgendadas', item.id, item);
+            await salvarNoFirebase('caixa', lancamentoCaixa.id, lancamentoCaixa);
+
+            atualizarAlertasVencimento();
+            renderizarCaixa();
+            atualizarDashboard();
+            alert(`Despesa "${item.descricao}" marcada como PAGA e lancada no caixa de hoje!`);
+        }
+
+        async function excluirDespesaAgendada(id) {
+            if (!confirm('Deseja excluir esta despesa agendada?')) return;
+            const idStr = String(id);
+            despesasAgendadas = (despesasAgendadas || []).filter(d => String(d.id) !== idStr);
+            salvarDadosLocal();
+            await excluirDoFirebase('despesasAgendadas', idStr);
+            atualizarAlertasVencimento();
+            renderizarCaixa();
+        }
+
         window.addEventListener('storage', (e) => {
             if (e.key === 'mp_pedidos') {
                 pedidos = JSON.parse(e.newValue) || [];
                 renderizarCozinha();
                 atualizarContadorCozinha();
+            }
+            if (e.key === 'mp_despesas_agendadas') {
+                despesasAgendadas = JSON.parse(e.newValue) || [];
+                atualizarAlertasVencimento();
+                renderizarCaixa();
             }
         });
 
@@ -965,6 +1415,7 @@
             document.getElementById('titulo-topo').innerText = titulos[aba] || 'Painel Gestor';
 
             verificarAlertasEstoque();
+            atualizarAlertasVencimento();
             atualizarContadorCozinha();
             atualizarDashboard();
             renderizarBibliotecaAdicionais();
@@ -983,219 +1434,197 @@
             localStorage.setItem('mp_estoque', JSON.stringify(estoque));
             localStorage.setItem('mp_pedidos', JSON.stringify(pedidos));
             localStorage.setItem('mp_caixa', JSON.stringify(caixa));
+            localStorage.setItem('mp_despesas_agendadas', JSON.stringify(despesasAgendadas));
             localStorage.setItem('mp_biblioteca_adicionais', JSON.stringify(bibliotecaAdicionais));
             verificarAlertasEstoque();
+            atualizarAlertasVencimento();
             atualizarContadorCozinha();
         }
 
         async function salvarAdicionalGlobal(e) {
-    if (e && typeof e.preventDefault === 'function') {
-        e.preventDefault();
-    }
+            if (e && typeof e.preventDefault === 'function') {
+                e.preventDefault();
+            }
 
-    const elTitulo = document.getElementById('global-ad-titulo');
-    const elNome = document.getElementById('global-ad-nome');
-    const elPreco = document.getElementById('global-ad-preco');
+            const elTitulo = document.getElementById('global-ad-titulo');
+            const elNome = document.getElementById('global-ad-nome');
+            const elPreco = document.getElementById('global-ad-preco');
 
-    const titulo = elTitulo ? elTitulo.value.trim() : '';
-    const nome = elNome ? elNome.value.trim() : '';
-    const preco = elPreco ? parseFloat(elPreco.value) || 0 : 0;
+            const titulo = elTitulo ? elTitulo.value.trim() : '';
+            const nome = elNome ? elNome.value.trim() : '';
+            const preco = elPreco ? parseFloat(elPreco.value) || 0 : 0;
 
-    if (!titulo || !nome) {
-        alert('Por favor, preencha o grupo e o nome do adicional.');
-        return;
-    }
+            if (!titulo || !nome) {
+                alert('Por favor, preencha o grupo e o nome do adicional.');
+                return;
+            }
 
-    // Cria o ID como string para padronizar com o Firebase
-    const novoAd = { 
-        id: String(Date.now()), 
-        titulo, 
-        nome, 
-        preco 
-    };
+            const novoAd = { 
+                id: String(Date.now()), 
+                titulo, 
+                nome, 
+                preco 
+            };
 
-    if (typeof bibliotecaAdicionais === 'undefined') {
-        window.bibliotecaAdicionais = [];
-    }
+            if (typeof bibliotecaAdicionais === 'undefined') {
+                window.bibliotecaAdicionais = [];
+            }
 
-    bibliotecaAdicionais.push(novoAd);
+            bibliotecaAdicionais.push(novoAd);
 
-    // Salva localmente
-    if (typeof salvarDadosLocal === 'function') {
-        salvarDadosLocal();
-    }
+            if (typeof salvarDadosLocal === 'function') {
+                salvarDadosLocal();
+            }
 
-    // Salva no Firebase na coleção correta
-    if (typeof salvarNoFirebase === 'function') {
-        await salvarNoFirebase('bibliotecaAdicionais', novoAd.id, novoAd);
-    }
+            if (typeof salvarNoFirebase === 'function') {
+                await salvarNoFirebase('bibliotecaAdicionais', novoAd.id, novoAd);
+            }
 
-    // Atualiza as telas
-    if (typeof renderizarBibliotecaAdicionais === 'function') renderizarBibliotecaAdicionais();
-    if (typeof renderizarCheckboxesCadastroPrato === 'function') renderizarCheckboxesCadastroPrato();
+            if (typeof renderizarBibliotecaAdicionais === 'function') renderizarBibliotecaAdicionais();
+            if (typeof renderizarCheckboxesCadastroPrato === 'function') renderizarCheckboxesCadastroPrato();
 
-    // Limpa os campos do formulário
-    if (elTitulo) elTitulo.value = '';
-    if (elNome) elNome.value = '';
-    if (elPreco) elPreco.value = '';
+            if (elTitulo) elTitulo.value = '';
+            if (elNome) elNome.value = '';
+            if (elPreco) elPreco.value = '';
 
-    alert('Adicional salvo com sucesso!');
-}
+            alert('Adicional salvo com sucesso!');
+        }
 
         function renderizarBibliotecaAdicionais() {
-    const tb = document.getElementById('tabela-biblioteca-adicionais');
-    if(!tb) return;
-    tb.innerHTML = '';
+            const tb = document.getElementById('tabela-biblioteca-adicionais');
+            if(!tb) return;
+            tb.innerHTML = '';
 
-    if (!bibliotecaAdicionais || bibliotecaAdicionais.length === 0) {
-        tb.innerHTML = '<tr><td colspan="4" class="px-3 py-4 text-center text-slate-400 italic">Nenhum adicional cadastrado.</td></tr>';
-        return;
-    }
+            if (!bibliotecaAdicionais || bibliotecaAdicionais.length === 0) {
+                tb.innerHTML = '<tr><td colspan="4" class="px-3 py-4 text-center text-slate-400 italic">Nenhum adicional cadastrado.</td></tr>';
+                return;
+            }
 
-    bibliotecaAdicionais.forEach((ad) => {
-        const precoNum = Number(ad.preco || 0);
-        
-        tb.innerHTML += `
-            <tr class="hover:bg-slate-50 transition border-b border-slate-100">
-                <td class="px-3 py-2 font-semibold text-amber-900"><span class="bg-amber-100 px-2 py-0.5 rounded-full text-[10px]">${ad.titulo || 'Geral'}</span></td>
-                <td class="px-3 py-2 font-bold text-slate-800">${ad.nome || ''}</td>
-                <td class="px-3 py-2 font-extrabold text-emerald-600">R$ ${precoNum.toFixed(2)}</td>
-                <td class="px-3 py-2 text-center space-x-2">
-                    <button onclick="abrirModalEditarAdicional('${ad.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 px-2 py-0.5 rounded font-bold text-[10px] transition">Editar</button>
-                    <button onclick="excluirAdicionalGlobal('${ad.id}')" class="px-2 py-0.5 text-[10px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded transition">Excluir</button>
-                </td>
-            </tr>
-        `;
-    });
-}
+            bibliotecaAdicionais.forEach((ad) => {
+                const precoNum = Number(ad.preco || 0);
+                
+                tb.innerHTML += `
+                    <tr class="hover:bg-slate-50 transition border-b border-slate-100">
+                        <td class="px-3 py-2 font-semibold text-amber-900"><span class="bg-amber-100 px-2 py-0.5 rounded-full text-[10px]">${ad.titulo || 'Geral'}</span></td>
+                        <td class="px-3 py-2 font-bold text-slate-800">${ad.nome || ''}</td>
+                        <td class="px-3 py-2 font-extrabold text-emerald-600">R$ ${precoNum.toFixed(2)}</td>
+                        <td class="px-3 py-2 text-center space-x-2">
+                            <button onclick="abrirModalEditarAdicional('${ad.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 px-2 py-0.5 rounded font-bold text-[10px] transition">Editar</button>
+                            <button onclick="excluirAdicionalGlobal('${ad.id}')" class="px-2 py-0.5 text-[10px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded transition">Excluir</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
 
         function abrirModalEditarAdicional(id) {
-    console.log("Tentando abrir modal para o ID:", id);
-    
-    const idStr = String(id);
-    const ad = bibliotecaAdicionais.find(a => String(a.id) === idStr);
-    
-    if (!ad) {
-        console.error("Adicional não encontrado na memória para o ID:", idStr);
-        alert("Erro: Adicional não encontrado.");
-        return;
-    }
+            const idStr = String(id);
+            const ad = bibliotecaAdicionais.find(a => String(a.id) === idStr);
+            
+            if (!ad) {
+                alert("Erro: Adicional não encontrado.");
+                return;
+            }
 
-    // Captura os elementos do DOM
-    const elId = document.getElementById('edit-ad-id');
-    const elTitulo = document.getElementById('edit-ad-titulo');
-    const elNome = document.getElementById('edit-ad-nome');
-    const elPreco = document.getElementById('edit-ad-preco');
-    const elModal = document.getElementById('modal-editar-adicional');
+            const elId = document.getElementById('edit-ad-id');
+            const elTitulo = document.getElementById('edit-ad-titulo');
+            const elNome = document.getElementById('edit-ad-nome');
+            const elPreco = document.getElementById('edit-ad-preco');
+            const elModal = document.getElementById('modal-editar-adicional');
 
-    if (!elModal) {
-        console.error("ERRO CRÍTICO: O elemento com id 'modal-editar-adicional' não existe no HTML!");
-        alert("Erro no layout: Modal de edição de adicional não encontrado na página.");
-        return;
-    }
+            if (!elModal) {
+                alert("Erro no layout: Modal de edição de adicional não encontrado na página.");
+                return;
+            }
 
-    // Preenche os campos com segurança
-    if (elId) elId.value = ad.id;
-    if (elTitulo) elTitulo.value = ad.titulo || '';
-    if (elNome) elNome.value = ad.nome || '';
-    if (elPreco) elPreco.value = Number(ad.preco || 0);
+            if (elId) elId.value = ad.id;
+            if (elTitulo) elTitulo.value = ad.titulo || '';
+            if (elNome) elNome.value = ad.nome || '';
+            if (elPreco) elPreco.value = Number(ad.preco || 0);
 
-    // Abre o modal removendo a classe 'hidden'
-    elModal.classList.remove('hidden');
-    console.log("Modal aberto com sucesso!");
-}
+            elModal.classList.remove('hidden');
+        }
 
         function fecharModalEditarAdicional() {
-    const modal = document.getElementById('modal-editar-adicional');
-    if (modal) {
-        modal.classList.add('hidden');
-    }
-}
+            const modal = document.getElementById('modal-editar-adicional');
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
 
         async function salvarEdicaoAdicionalGlobal() {
-    const idAdicional = document.getElementById('edit-ad-id').value;
-    const novoTitulo = document.getElementById('edit-ad-titulo').value.trim();
-    const novoNome = document.getElementById('edit-ad-nome').value.trim();
-    const novoPreco = parseFloat(document.getElementById('edit-ad-preco').value);
+            const idAdicional = document.getElementById('edit-ad-id').value;
+            const novoTitulo = document.getElementById('edit-ad-titulo').value.trim();
+            const novoNome = document.getElementById('edit-ad-nome').value.trim();
+            const novoPreco = parseFloat(document.getElementById('edit-ad-preco').value);
 
-    if(!idAdicional || !novoTitulo || !novoNome || isNaN(novoPreco)) {
-        return alert('Preencha todos os campos corretamente!');
-    }
+            if(!idAdicional || !novoTitulo || !novoNome || isNaN(novoPreco)) {
+                return alert('Preencha todos os campos corretamente!');
+            }
 
-    // Busca o adicional na lista global pelo ID (tratando como string)
-    const adObj = bibliotecaAdicionais.find(a => String(a.id) === String(idAdicional));
+            const adObj = bibliotecaAdicionais.find(a => String(a.id) === String(idAdicional));
 
-    if(adObj) {
-        adObj.titulo = novoTitulo;
-        adObj.nome = novoNome;
-        adObj.preco = novoPreco;
+            if(adObj) {
+                adObj.titulo = novoTitulo;
+                adObj.nome = novoNome;
+                adObj.preco = novoPreco;
 
-        // Salva localmente
-        if (typeof salvarDadosLocal === 'function') {
-            salvarDadosLocal();
+                if (typeof salvarDadosLocal === 'function') {
+                    salvarDadosLocal();
+                }
+
+                if (typeof salvarNoFirebase === 'function') {
+                    await salvarNoFirebase('bibliotecaAdicionais', adObj.id, adObj);
+                }
+
+                if (typeof renderizarBibliotecaAdicionais === 'function') renderizarBibliotecaAdicionais();
+                if (typeof renderizarCheckboxesCadastroPrato === 'function') renderizarCheckboxesCadastroPrato();
+                if (typeof renderizarCardapio === 'function') renderizarCardapio();
+                if (typeof renderizarPratosOnline === 'function') renderizarPratosOnline();
+                
+                if (typeof fecharModalEditarAdicional === 'function') {
+                    fecharModalEditarAdicional();
+                } else {
+                    const modal = document.getElementById('modal-editar-adicional');
+                    if(modal) modal.classList.add('hidden');
+                }
+
+                alert('Adicional atualizado com sucesso!');
+            } else {
+                alert('Erro: Adicional não encontrado para edição.');
+            }
         }
-
-        // Salva/Atualiza no Firebase
-        if (typeof salvarNoFirebase === 'function') {
-            await salvarNoFirebase('bibliotecaAdicionais', adObj.id, adObj);
-        }
-
-        // Atualiza as telas
-        if (typeof renderizarBibliotecaAdicionais === 'function') renderizarBibliotecaAdicionais();
-        if (typeof renderizarCheckboxesCadastroPrato === 'function') renderizarCheckboxesCadastroPrato();
-        if (typeof renderizarCardapio === 'function') renderizarCardapio();
-        if (typeof renderizarPratosOnline === 'function') renderizarPratosOnline();
-        
-        // Fecha o modal
-        if (typeof fecharModalEditarAdicional === 'function') {
-            fecharModalEditarAdicional();
-        } else {
-            const modal = document.getElementById('modal-editar-adicional');
-            if(modal) modal.classList.add('hidden');
-        }
-
-        alert('Adicional atualizado com sucesso!');
-    } else {
-        alert('Erro: Adicional não encontrado para edição.');
-    }
-}
 
         async function excluirAdicionalGlobal(id) {
-    if (!confirm('Deseja excluir este adicional?')) return;
+            if (!confirm('Deseja excluir este adicional?')) return;
 
-    const idStr = String(id);
+            const idStr = String(id);
 
-    try {
-        // 1. Remove da lista local na memória
-        bibliotecaAdicionais = bibliotecaAdicionais.filter(a => String(a.id) !== idStr);
-        
-        // 2. Salva localmente
-        if (typeof salvarDadosLocal === 'function') {
-            salvarDadosLocal();
+            try {
+                bibliotecaAdicionais = bibliotecaAdicionais.filter(a => String(a.id) !== idStr);
+                
+                if (typeof salvarDadosLocal === 'function') {
+                    salvarDadosLocal();
+                }
+
+                if (typeof excluirDoFirebase === 'function') {
+                    await excluirDoFirebase('bibliotecaAdicionais', idStr);
+                } else if (db) {
+                    await db.collection('bibliotecaAdicionais').doc(idStr).delete();
+                }
+
+                if (typeof renderizarBibliotecaAdicionais === 'function') {
+                    renderizarBibliotecaAdicionais();
+                }
+                if (typeof renderizarCheckboxesCadastroPrato === 'function') {
+                    renderizarCheckboxesCadastroPrato();
+                }
+
+            } catch (error) {
+                console.error("Erro ao excluir adicional global:", error);
+                alert("Erro ao excluir o adicional. Verifique o console (F12).");
+            }
         }
-
-        // 3. Exclui do Firebase
-        if (typeof excluirDoFirebase === 'function') {
-            await excluirDoFirebase('bibliotecaAdicionais', idStr);
-        } else if (db) {
-            await db.collection('bibliotecaAdicionais').doc(idStr).delete();
-        }
-
-        // 4. Atualiza as telas do painel
-        if (typeof renderizarBibliotecaAdicionais === 'function') {
-            renderizarBibliotecaAdicionais();
-        }
-        if (typeof renderizarCheckboxesCadastroPrato === 'function') {
-            renderizarCheckboxesCadastroPrato();
-        }
-
-        console.log("Adicional global excluído com sucesso:", idStr);
-
-    } catch (error) {
-        console.error("Erro ao excluir adicional global:", error);
-        alert("Erro ao excluir o adicional. Verifique o console (F12).");
-    }
-}
 
         function renderizarCheckboxesCadastroPrato(vinculadosIds = []) {
             const container = document.getElementById('container-checkbox-adicionais');
@@ -1262,180 +1691,105 @@
             alert(`Adicionais copiados com sucesso!`);
         }
 
-        // Variável global para rastrear a quantidade anterior de pedidos em aberto e evitar tocar som ao carregar a página pela primeira vez
-// =========================================================================
-// CONTROLE DE ÁUDIO E DETECÇÃO EM TEMPO REAL DE NOVOS PEDIDOS
-// =========================================================================
-let audioCtxGlobal = null;
-let cargaInicialPedidosConcluida = false;
-const idsPedidosConhecidos = new Set();
+        let audioCtxGlobal = null;
+        let cargaInicialPedidosConcluida = false;
+        const idsPedidosConhecidos = new Set();
 
-// Desbloqueia o áudio do navegador assim que o operador clicar em qualquer lugar da tela
-document.addEventListener('click', () => {
-    if (!audioCtxGlobal) {
-        audioCtxGlobal = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtxGlobal.state === 'suspended') {
-        audioCtxGlobal.resume();
-    }
-}, { once: false });
+        document.addEventListener('click', () => {
+            if (!audioCtxGlobal) {
+                audioCtxGlobal = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtxGlobal.state === 'suspended') {
+                audioCtxGlobal.resume();
+            }
+        }, { once: false });
 
-// Função que emite um "BIP-BIP" duplo bem claro para chamar atenção na cozinha
-function tocarAlertaNovoPedido() {
-    try {
-        if (!audioCtxGlobal) {
-            audioCtxGlobal = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtxGlobal.state === 'suspended') {
-            audioCtxGlobal.resume();
-        }
-
-        const agora = audioCtxGlobal.currentTime;
-
-        // Primeiro BIP (Agudo e claro)
-        const osc1 = audioCtxGlobal.createOscillator();
-        const gain1 = audioCtxGlobal.createGain();
-        osc1.type = 'triangle';
-        osc1.frequency.setValueAtTime(880, agora); // Nota A5
-        gain1.gain.setValueAtTime(0.4, agora);
-        gain1.gain.exponentialRampToValueAtTime(0.01, agora + 0.18);
-        osc1.connect(gain1);
-        gain1.connect(audioCtxGlobal.destination);
-        osc1.start(agora);
-        osc1.stop(agora + 0.18);
-
-        // Segundo BIP logo em seguida (Mais agudo - estilo campainha de balcão)
-        const osc2 = audioCtxGlobal.createOscillator();
-        const gain2 = audioCtxGlobal.createGain();
-        osc2.type = 'triangle';
-        osc2.frequency.setValueAtTime(1174.66, agora + 0.22); // Nota D6
-        gain2.gain.setValueAtTime(0.45, agora + 0.22);
-        gain2.gain.exponentialRampToValueAtTime(0.01, agora + 0.55);
-        osc2.connect(gain2);
-        gain2.connect(audioCtxGlobal.destination);
-        osc2.start(agora + 0.22);
-        osc2.stop(agora + 0.55);
-
-        console.log("🔔 BIP! Novo pedido em espera detectado!");
-    } catch (e) {
-        console.warn("⚠️ O navegador bloqueou o som automático. Clique em qualquer lugar da tela para ativar o áudio.", e);
-    }
-}
-
-// =========================================================================
-// ESCUTA EM TEMPO REAL DO FIRESTORE (SEM DUPLICAR + BIP IMEDIATO)
-// =========================================================================
-function iniciarEscutaPedidosTempoReal() {
-    if (!db) return;
-
-    db.collection('pedidos').onSnapshot((snapshot) => {
-        const mapaPedidos = new Map();
-
-        if (typeof pedidos !== 'undefined' && Array.isArray(pedidos)) {
-            pedidos.forEach(p => mapaPedidos.set(String(p.id), p));
-        }
-
-        let caiuPedidoNovoAgora = false;
-
-        snapshot.docChanges().forEach((change) => {
-            const docData = change.doc.data();
-            const idStr = String(docData.id || change.doc.id);
-
-            if (change.type === 'added') {
-                mapaPedidos.set(idStr, { ...docData, id: idStr });
-
-                // Se já passou a carga inicial da página e esse ID ainda não havia sido visto:
-                if (cargaInicialPedidosConcluida && !idsPedidosConhecidos.has(idStr)) {
-                    const statusPedido = String(docData.status || '').toLowerCase();
-                    // Toca o bip se caiu em espera ('pendente') ou entrou na cozinha ('preparacao')
-                    if (statusPedido === 'pendente' || statusPedido === 'preparacao') {
-                        caiuPedidoNovoAgora = true;
-                    }
+        function tocarAlertaNovoPedido() {
+            try {
+                if (!audioCtxGlobal) {
+                    audioCtxGlobal = new (window.AudioContext || window.webkitAudioContext)();
                 }
-                idsPedidosConhecidos.add(idStr);
+                if (audioCtxGlobal.state === 'suspended') {
+                    audioCtxGlobal.resume();
+                }
+
+                const agora = audioCtxGlobal.currentTime;
+
+                const osc1 = audioCtxGlobal.createOscillator();
+                const gain1 = audioCtxGlobal.createGain();
+                osc1.type = 'triangle';
+                osc1.frequency.setValueAtTime(880, agora);
+                gain1.gain.setValueAtTime(0.4, agora);
+                gain1.gain.exponentialRampToValueAtTime(0.01, agora + 0.18);
+                osc1.connect(gain1);
+                gain1.connect(audioCtxGlobal.destination);
+                osc1.start(agora);
+                osc1.stop(agora + 0.18);
+
+                const osc2 = audioCtxGlobal.createOscillator();
+                const gain2 = audioCtxGlobal.createGain();
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(1174.66, agora + 0.22);
+                gain2.gain.setValueAtTime(0.45, agora + 0.22);
+                gain2.gain.exponentialRampToValueAtTime(0.01, agora + 0.55);
+                osc2.connect(gain2);
+                gain2.connect(audioCtxGlobal.destination);
+                osc2.start(agora + 0.22);
+                osc2.stop(agora + 0.55);
+            } catch (e) {
+                console.warn("Audio bloqueado pelo navegador:", e);
             }
-
-            if (change.type === 'modified') {
-                mapaPedidos.set(idStr, { ...docData, id: idStr });
-            }
-
-            if (change.type === 'removed') {
-                mapaPedidos.delete(idStr);
-                idsPedidosConhecidos.delete(idStr);
-            }
-        });
-
-        // Marca que a primeira leitura do banco já terminou
-        cargaInicialPedidosConcluida = true;
-
-        // Atualiza o array global sem nenhuma duplicata
-        pedidos = Array.from(mapaPedidos.values());
-
-        // Dispara o BIP na hora se entrou pedido novo
-        if (caiuPedidoNovoAgora) {
-            tocarAlertaNovoPedido();
         }
 
-        // Atualiza a tela da cozinha e o contador
-        if (typeof renderizarCozinha === 'function') renderizarCozinha();
-        if (typeof atualizarContadorCozinha === 'function') atualizarContadorCozinha();
-    }, (error) => {
-        console.error("Erro na escuta em tempo real de pedidos:", error);
-    });
-}
+        function atualizarContadorCozinha() {
+            if (typeof pedidos === 'undefined' || !Array.isArray(pedidos)) return;
 
-// =========================================================================
-// CONTADOR DE PEDIDOS DA COZINHA (BADGE)
-// =========================================================================
-function atualizarContadorCozinha() {
-    if (typeof pedidos === 'undefined' || !Array.isArray(pedidos)) return;
+            const hojeStr = typeof obterDataAtualStr === 'function' ? obterDataAtualStr() : new Date().toLocaleDateString('pt-BR');
 
-    const hojeStr = typeof obterDataAtualStr === 'function' ? obterDataAtualStr() : new Date().toLocaleDateString('pt-BR');
+            const idsUnicos = new Set();
+            const pedidosUnicos = [];
+            pedidos.forEach(p => {
+                const pId = String(p.id);
+                if (!idsUnicos.has(pId)) {
+                    idsUnicos.add(pId);
+                    pedidosUnicos.push(p);
+                }
+            });
 
-    const idsUnicos = new Set();
-    const pedidosUnicos = [];
-    pedidos.forEach(p => {
-        const pId = String(p.id);
-        if (!idsUnicos.has(pId)) {
-            idsUnicos.add(pId);
-            pedidosUnicos.push(p);
-        }
-    });
+            const emPreparo = pedidosUnicos.filter(p => {
+                if (!p.status) return false;
 
-    const emPreparo = pedidosUnicos.filter(p => {
-        if (!p.status) return false;
+                const statusLower = String(p.status).toLowerCase();
+                const ativo = (statusLower === 'pendente' || statusLower === 'preparacao' || statusLower === 'entrega');
+                if (!ativo) return false;
 
-        const statusLower = String(p.status).toLowerCase();
-        const ativo = (statusLower === 'pendente' || statusLower === 'preparacao' || statusLower === 'entrega');
-        if (!ativo) return false;
+                let dataPedidoStr = hojeStr;
+                try {
+                    const timestampNum = Number(p.id);
+                    if (!isNaN(timestampNum)) {
+                        dataPedidoStr = new Date(timestampNum).toLocaleDateString('pt-BR');
+                    } else if (p.criadoEm) {
+                        dataPedidoStr = new Date(p.criadoEm).toLocaleDateString('pt-BR');
+                    } else if (p.data) {
+                        dataPedidoStr = String(p.data).split(' ')[0];
+                    }
+                } catch (e) {
+                    dataPedidoStr = hojeStr;
+                }
 
-        let dataPedidoStr = hojeStr;
-        try {
-            const timestampNum = Number(p.id);
-            if (!isNaN(timestampNum)) {
-                dataPedidoStr = new Date(timestampNum).toLocaleDateString('pt-BR');
-            } else if (p.criadoEm) {
-                dataPedidoStr = new Date(p.criadoEm).toLocaleDateString('pt-BR');
-            } else if (p.data) {
-                dataPedidoStr = String(p.data).split(' ')[0];
+                return dataPedidoStr === hojeStr;
+            }).length;
+
+            const badge = document.getElementById('badge-pedidos-cozinha');
+            if (badge) {
+                badge.innerText = emPreparo;
+                if (emPreparo > 0) {
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
             }
-        } catch (e) {
-            dataPedidoStr = hojeStr;
         }
-
-        return dataPedidoStr === hojeStr;
-    }).length;
-
-    const badge = document.getElementById('badge-pedidos-cozinha');
-    if (badge) {
-        badge.innerText = emPreparo;
-        if (emPreparo > 0) {
-            badge.classList.remove('hidden');
-        } else {
-            badge.classList.add('hidden');
-        }
-    }
-}
 
         function atualizarDashboard() {
             const hojeStr = obterDataAtualStr();
@@ -1536,12 +1890,17 @@ function atualizarContadorCozinha() {
 
         function salvarPrato(e) {
             e.preventDefault();
+            const aPartirDe = document.getElementById('prato-a-partir-de').checked;
+            const precoRaw = document.getElementById('prato-preco').value.trim();
+            const preco = (!aPartirDe && precoRaw !== '') ? (parseFloat(precoRaw) || 0) : null;
+
             const novoPrato = {
                 id: Date.now(),
                 nome: document.getElementById('prato-nome').value,
                 categoria: document.getElementById('prato-categoria').value,
                 tamanho: document.getElementById('prato-tamanho').value,
-                preco: parseFloat(document.getElementById('prato-preco').value),
+                preco,
+                aPartirDe,
                 descricao: 'Prato sem descricao cadastrada.',
                 adicionais: [],
                 fotoUrl: 'https://via.placeholder.com/150?text=Sem+Foto',
@@ -1558,6 +1917,8 @@ function atualizarContadorCozinha() {
             document.getElementById('prato-nome').value = '';
             document.getElementById('prato-tamanho').value = '';
             document.getElementById('prato-preco').value = '';
+            document.getElementById('prato-a-partir-de').checked = false;
+            alternarPrecoAPartirDe('prato');
         }
 
         function cadastrarProdutoCompleto(e) {
@@ -1565,7 +1926,9 @@ function atualizarContadorCozinha() {
 
             const nome = document.getElementById('online-nome').value;
             const categoria = document.getElementById('online-categoria').value;
-            const preco = parseFloat(document.getElementById('online-preco').value) || 0;
+            const aPartirDe = document.getElementById('online-a-partir-de').checked;
+            const precoRaw = document.getElementById('online-preco').value.trim();
+            const preco = (!aPartirDe && precoRaw !== '') ? (parseFloat(precoRaw) || 0) : null;
             const tamanho = document.getElementById('online-tamanho').value;
             const descricao = document.getElementById('online-descricao').value;
             const fileInput = document.getElementById('online-foto-file');
@@ -1583,7 +1946,7 @@ function atualizarContadorCozinha() {
             const finalizar = (fotoData) => {
                 const novoPrato = {
                     id: Date.now(),
-                    nome, categoria, preco, tamanho, descricao,
+                    nome, categoria, preco, aPartirDe, tamanho, descricao,
                     adicionais: adicionaisSelecionados,
                     fotoUrl: fotoData || 'https://via.placeholder.com/150?text=Sem+Foto',
                     visivelOnline: true
@@ -1600,6 +1963,8 @@ function atualizarContadorCozinha() {
 
                 document.getElementById('online-nome').value = '';
                 document.getElementById('online-preco').value = '';
+                document.getElementById('online-a-partir-de').checked = false;
+                alternarPrecoAPartirDe('online');
                 document.getElementById('online-tamanho').value = '';
                 document.getElementById('online-descricao').value = '';
                 fileInput.value = '';
@@ -1632,7 +1997,7 @@ function atualizarContadorCozinha() {
                             </span>
                         </td>
                         <td class="px-3 py-2 text-slate-600 font-medium">${item.tamanho}</td>
-                        <td class="px-3 py-2 font-extrabold text-emerald-600 whitespace-nowrap">R$ ${item.preco.toFixed(2)}</td>
+                        <td class="px-3 py-2 font-extrabold text-emerald-600 whitespace-nowrap">${formatarPrecoPrato(item)}</td>
                         <td class="px-3 py-2 text-center space-x-1 whitespace-nowrap">
                             <button onclick="abrirModalEditar(${item.id})" class="px-2 py-0.5 text-[10px] font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded transition">Editar</button>
                             <button onclick="excluirPrato(${item.id})" class="px-2 py-0.5 text-[10px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded transition">Excluir</button>
@@ -1654,6 +2019,7 @@ function atualizarContadorCozinha() {
 
             cardapio.forEach(p => {
                 const adList = p.adicionais && p.adicionais.length > 0 ? p.adicionais.map(a => `<span class="bg-amber-100 text-amber-900 text-[9px] px-1.5 py-0.5 rounded font-bold">[${a.titulo || 'Geral'}] ${a.nome} (+R$ ${a.preco.toFixed(2)})</span>`).join(' ') : '<span class="text-slate-400 text-[9px]">Nenhum adicional</span>';
+                const precoValorInput = (!p.aPartirDe && typeof p.preco === 'number' && !isNaN(p.preco)) ? p.preco : '';
                 
                 box.innerHTML += `
                     <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/50 space-y-2 shadow-sm">
@@ -1685,9 +2051,12 @@ function atualizarContadorCozinha() {
                         </div>
 
                         <div class="flex justify-between items-center pt-1 border-t border-slate-200">
-                            <div class="flex items-center space-x-1">
-                                <span class="text-[10px] text-slate-500 font-bold">Preco R$:</span>
-                                <input type="number" step="0.01" value="${p.preco}" onchange="atualizarPrecoPrato(${p.id}, this.value)" class="w-20 border border-slate-300 p-1 rounded text-[10px] font-extrabold text-emerald-600 bg-white">
+                            <div class="flex items-center space-x-1.5">
+                                <span class="text-[10px] text-slate-500 font-bold">Preco:</span>
+                                ${p.aPartirDe
+                                    ? `<span class="text-[10px] font-extrabold text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded">A partir de</span>`
+                                    : `<input type="number" step="0.01" value="${precoValorInput}" onchange="atualizarPrecoPrato(${p.id}, this.value)" class="w-20 border border-slate-300 p-1 rounded text-[10px] font-extrabold text-emerald-600 bg-white">`
+                                }
                             </div>
                             <button onclick="abrirModalEditar(${p.id})" class="bg-blue-50 text-blue-700 font-bold px-2 py-1 rounded text-[10px] border border-blue-200">⚙️ Editar Adicionais</button>
                         </div>
@@ -1697,80 +2066,41 @@ function atualizarContadorCozinha() {
         }
 
         async function toggleVisibilidadeOnline(id, visible) {
-    const idStr = String(id);
-    
-    // Busca o item convertendo ambos para string
-    const item = cardapio.find(i => String(i.id) === idStr);
-    
-    if (item) {
-        item.visivelOnline = visible;
-        
-        // Salva localmente
-        if (typeof salvarDadosLocal === 'function') {
-            salvarDadosLocal();
+            const idStr = String(id);
+            const item = cardapio.find(i => String(i.id) === idStr);
+            
+            if (item) {
+                item.visivelOnline = visible;
+                if (typeof salvarDadosLocal === 'function') salvarDadosLocal();
+                if (typeof salvarNoFirebase === 'function') await salvarNoFirebase('cardapio', String(item.id), item);
+            }
         }
-        
-        // Salva no Firebase
-        if (typeof salvarNoFirebase === 'function') {
-            await salvarNoFirebase('cardapio', String(item.id), item);
-        }
-        
-        console.log(`Visibilidade do item ${item.nome} alterada para: ${visible}`);
-    } else {
-        console.error("Item do cardápio não encontrado para alteração de visibilidade, ID:", idStr);
-    }
-}
 
         async function atualizarDescricaoPrato(id, desc) {
-    const idStr = String(id);
-    const item = cardapio.find(i => String(i.id) === idStr);
-    
-    if (item) {
-        item.descricao = desc;
-        
-        // Salva localmente
-        if (typeof salvarDadosLocal === 'function') {
-            salvarDadosLocal();
+            const idStr = String(id);
+            const item = cardapio.find(i => String(i.id) === idStr);
+            
+            if (item) {
+                item.descricao = desc;
+                if (typeof salvarDadosLocal === 'function') salvarDadosLocal();
+                if (typeof salvarNoFirebase === 'function') await salvarNoFirebase('cardapio', String(item.id), item);
+            }
         }
-        
-        // Salva no Firebase
-        if (typeof salvarNoFirebase === 'function') {
-            await salvarNoFirebase('cardapio', String(item.id), item);
-        }
-        
-        console.log(`Descrição do item ${item.nome} atualizada com sucesso!`);
-    } else {
-        console.error("Item do cardápio não encontrado para atualização de descrição, ID:", idStr);
-    }
-}
 
         async function atualizarPrecoPrato(id, val) {
-    const idStr = String(id);
-    const item = cardapio.find(i => String(i.id) === idStr);
-    
-    if (item) {
-        item.preco = parseFloat(val) || 0;
-        
-        // Salva localmente
-        if (typeof salvarDadosLocal === 'function') {
-            salvarDadosLocal();
+            const idStr = String(id);
+            const item = cardapio.find(i => String(i.id) === idStr);
+            
+            if (item) {
+                item.preco = parseFloat(val) || 0;
+                item.aPartirDe = false;
+                if (typeof salvarDadosLocal === 'function') salvarDadosLocal();
+                if (typeof salvarNoFirebase === 'function') await salvarNoFirebase('cardapio', String(item.id), item);
+                if (typeof renderizarCardapio === 'function') renderizarCardapio();
+                if (typeof renderizarPratosOnline === 'function') renderizarPratosOnline();
+                if (typeof carregarSelectsPDV === 'function') carregarSelectsPDV();
+            }
         }
-        
-        // Salva no Firebase
-        if (typeof salvarNoFirebase === 'function') {
-            await salvarNoFirebase('cardapio', String(item.id), item);
-        }
-        
-        // Atualiza as telas afetadas
-        if (typeof renderizarCardapio === 'function') renderizarCardapio();
-        if (typeof renderizarPratosOnline === 'function') renderizarPratosOnline();
-        if (typeof carregarSelectsPDV === 'function') carregarSelectsPDV();
-        
-        console.log(`Preço do item ${item.nome} atualizado para R$ ${item.preco.toFixed(2)}`);
-    } else {
-        console.error("Item do cardápio não encontrado para atualização de preço, ID:", idStr);
-    }
-}
 
         function excluirPrato(id) {
             if(confirm('Tem certeza que deseja excluir este produto?')) {
@@ -1782,138 +2112,117 @@ function atualizarContadorCozinha() {
         }
 
         function abrirModalEditar(id) {
-    const idStr = String(id);
-    const item = cardapio.find(i => String(i.id) === idStr);
-    
-    if(!item) {
-        console.error("Item do cardápio não encontrado para edição, ID:", idStr);
-        return;
-    }
+            const idStr = String(id);
+            const item = cardapio.find(i => String(i.id) === idStr);
+            if(!item) return;
 
-    // Preenche os campos principais com segurança
-    const elId = document.getElementById('edit-id');
-    const elNome = document.getElementById('edit-nome');
-    const elCategoria = document.getElementById('edit-categoria');
-    const elTamanho = document.getElementById('edit-tamanho');
-    const elPreco = document.getElementById('edit-preco');
+            const elId = document.getElementById('edit-id');
+            const elNome = document.getElementById('edit-nome');
+            const elCategoria = document.getElementById('edit-categoria');
+            const elTamanho = document.getElementById('edit-tamanho');
+            const elPreco = document.getElementById('edit-preco');
+            const elAPartirDe = document.getElementById('edit-a-partir-de');
 
-    if(elId) elId.value = item.id;
-    if(elNome) elNome.value = item.nome || '';
-    if(elCategoria) elCategoria.value = item.categoria || '';
-    if(elTamanho) elTamanho.value = item.tamanho || '';
-    if(elPreco) elPreco.value = Number(item.preco || 0);
+            if(elId) elId.value = item.id;
+            if(elNome) elNome.value = item.nome || '';
+            if(elCategoria) elCategoria.value = item.categoria || '';
+            if(elTamanho) elTamanho.value = item.tamanho || '';
+            if(elAPartirDe) elAPartirDe.checked = Boolean(item.aPartirDe);
+            if(elPreco) elPreco.value = (!item.aPartirDe && typeof item.preco === 'number' && !isNaN(item.preco)) ? item.preco : '';
+            alternarPrecoAPartirDe('edit');
 
-    const containerEdit = document.getElementById('edit-container-checkbox-adicionais');
-    if(!containerEdit) return;
-    
-    containerEdit.innerHTML = '';
+            const containerEdit = document.getElementById('edit-container-checkbox-adicionais');
+            if(!containerEdit) return;
+            containerEdit.innerHTML = '';
 
-    // Mapeia os IDs vinculados convertendo para string para garantir a comparação exata
-    const idsVinculados = item.adicionais ? item.adicionais.map(a => String(a.id)) : [];
+            const idsVinculados = item.adicionais ? item.adicionais.map(a => String(a.id)) : [];
 
-    if(!bibliotecaAdicionais || bibliotecaAdicionais.length === 0) {
-        containerEdit.innerHTML = '<p class="text-[10px] text-slate-400 italic">Nenhum adicional na biblioteca.</p>';
-    } else {
-        const grupos = {};
-        bibliotecaAdicionais.forEach(ad => {
-            const grupoTitulo = ad.titulo || 'Adicionais';
-            if(!grupos[grupoTitulo]) grupos[grupoTitulo] = [];
-            grupos[grupoTitulo].push(ad);
-        });
+            if(!bibliotecaAdicionais || bibliotecaAdicionais.length === 0) {
+                containerEdit.innerHTML = '<p class="text-[10px] text-slate-400 italic">Nenhum adicional na biblioteca.</p>';
+            } else {
+                const grupos = {};
+                bibliotecaAdicionais.forEach(ad => {
+                    const grupoTitulo = ad.titulo || 'Adicionais';
+                    if(!grupos[grupoTitulo]) grupos[grupoTitulo] = [];
+                    grupos[grupoTitulo].push(ad);
+                });
 
-        Object.keys(grupos).forEach(tituloGrupo => {
-            let itensHtml = '';
-            grupos[tituloGrupo].forEach(ad => {
-                const marcado = idsVinculados.includes(String(ad.id)) ? 'checked' : '';
-                const precoAd = Number(ad.preco || 0);
-                
-                itensHtml += `
-                    <label class="flex items-center space-x-2 bg-white p-2 rounded border border-slate-200 cursor-pointer">
-                        <input type="checkbox" value="${ad.id}" ${marcado} class="check-adicional-edit rounded text-blue-600 w-3.5 h-3.5">
-                        <span class="text-[11px] font-bold text-slate-800">${ad.nome} (+R$ ${precoAd.toFixed(2)})</span>
-                    </label>
-                `;
-            });
+                Object.keys(grupos).forEach(tituloGrupo => {
+                    let itensHtml = '';
+                    grupos[tituloGrupo].forEach(ad => {
+                        const marcado = idsVinculados.includes(String(ad.id)) ? 'checked' : '';
+                        const precoAd = Number(ad.preco || 0);
+                        
+                        itensHtml += `
+                            <label class="flex items-center space-x-2 bg-white p-2 rounded border border-slate-200 cursor-pointer">
+                                <input type="checkbox" value="${ad.id}" ${marcado} class="check-adicional-edit rounded text-blue-600 w-3.5 h-3.5">
+                                <span class="text-[11px] font-bold text-slate-800">${ad.nome} (+R$ ${precoAd.toFixed(2)})</span>
+                            </label>
+                        `;
+                    });
 
-            containerEdit.innerHTML += `
-                <div class="space-y-1">
-                    <p class="font-extrabold text-[10px] text-amber-900 uppercase bg-amber-100 px-2 py-0.5 rounded">${tituloGrupo}</p>
-                    <div class="grid grid-cols-2 gap-2">${itensHtml}</div>
-                </div>
-            `;
-        });
-    }
+                    containerEdit.innerHTML += `
+                        <div class="space-y-1">
+                            <p class="font-extrabold text-[10px] text-amber-900 uppercase bg-amber-100 px-2 py-0.5 rounded">${tituloGrupo}</p>
+                            <div class="grid grid-cols-2 gap-2">${itensHtml}</div>
+                        </div>
+                    `;
+                });
+            }
 
-    const modal = document.getElementById('modal-editar');
-    if(modal) {
-        modal.classList.remove('hidden');
-    }
-}
+            const modal = document.getElementById('modal-editar');
+            if(modal) modal.classList.remove('hidden');
+        }
 
         function fecharModalEditar() { document.getElementById('modal-editar').classList.add('hidden'); }
 
         async function salvarEdicaoPrato() {
-    const idInput = document.getElementById('edit-id').value;
-    if (!idInput) return;
+            const idInput = document.getElementById('edit-id').value;
+            if (!idInput) return;
 
-    const idStr = String(idInput);
-    const item = cardapio.find(i => String(i.id) === idStr);
-    
-    if (item) {
-        // Atualiza os campos básicos
-        item.nome = document.getElementById('edit-nome').value.trim();
-        item.categoria = document.getElementById('edit-categoria').value.trim();
-        item.tamanho = document.getElementById('edit-tamanho').value.trim();
-        item.preco = parseFloat(document.getElementById('edit-preco').value) || 0;
+            const idStr = String(idInput);
+            const item = cardapio.find(i => String(i.id) === idStr);
+            
+            if (item) {
+                const aPartirDe = Boolean(document.getElementById('edit-a-partir-de').checked);
+                const precoRaw = document.getElementById('edit-preco').value.trim();
 
-        // Coleta os adicionais selecionados nos checkboxes
-        let novosAdicionais = [];
-        const checks = document.querySelectorAll('.check-adicional-edit:checked');
-        
-        checks.forEach(cb => {
-            const idAdStr = String(cb.value);
-            const objAd = bibliotecaAdicionais.find(a => String(a.id) === idAdStr);
-            if (objAd) {
-                novosAdicionais.push({ 
-                    id: objAd.id, 
-                    titulo: objAd.titulo, 
-                    nome: objAd.nome, 
-                    preco: objAd.preco 
+                item.nome = document.getElementById('edit-nome').value.trim();
+                item.categoria = document.getElementById('edit-categoria').value.trim();
+                item.tamanho = document.getElementById('edit-tamanho').value.trim();
+                item.aPartirDe = aPartirDe;
+                item.preco = (!aPartirDe && precoRaw !== '') ? (parseFloat(precoRaw) || 0) : null;
+
+                let novosAdicionais = [];
+                const checks = document.querySelectorAll('.check-adicional-edit:checked');
+                
+                checks.forEach(cb => {
+                    const idAdStr = String(cb.value);
+                    const objAd = bibliotecaAdicionais.find(a => String(a.id) === idAdStr);
+                    if (objAd) {
+                        novosAdicionais.push({ 
+                            id: objAd.id, 
+                            titulo: objAd.titulo, 
+                            nome: objAd.nome, 
+                            preco: objAd.preco 
+                        });
+                    }
                 });
+                
+                item.adicionais = novosAdicionais;
+
+                if (typeof salvarDadosLocal === 'function') salvarDadosLocal();
+                if (typeof salvarNoFirebase === 'function') await salvarNoFirebase('cardapio', String(item.id), item);
+
+                if (typeof renderizarCardapio === 'function') renderizarCardapio(); 
+                if (typeof renderizarPratosOnline === 'function') renderizarPratosOnline(); 
+                if (typeof carregarSelectsPDV === 'function') carregarSelectsPDV(); 
+                if (typeof atualizarSelectPratoOrigemCopia === 'function') atualizarSelectPratoOrigemCopia();
+                
+                fecharModalEditar();
+                alert('Prato atualizado com sucesso!');
             }
-        });
-        
-        item.adicionais = novosAdicionais;
-
-        // Salva localmente
-        if (typeof salvarDadosLocal === 'function') {
-            salvarDadosLocal();
         }
-
-        // Salva no Firebase de forma assíncrona
-        if (typeof salvarNoFirebase === 'function') {
-            await salvarNoFirebase('cardapio', String(item.id), item);
-        }
-
-        // Atualiza todas as telas e selects do sistema
-        if (typeof renderizarCardapio === 'function') renderizarCardapio(); 
-        if (typeof renderizarPratosOnline === 'function') renderizarPratosOnline(); 
-        if (typeof carregarSelectsPDV === 'function') carregarSelectsPDV(); 
-        if (typeof atualizarSelectPratoOrigemCopia === 'function') atualizarSelectPratoOrigemCopia();
-        
-        // Fecha o modal de edição
-        if (typeof fecharModalEditar === 'function') {
-            fecharModalEditar();
-        } else {
-            const modal = document.getElementById('modal-editar');
-            if (modal) modal.classList.add('hidden');
-        }
-
-        alert('Prato atualizado com sucesso!');
-    } else {
-        alert('Erro: Prato não encontrado para edição.');
-    }
-}
 
         function salvarItemEstoque(e) {
             e.preventDefault();
@@ -1982,580 +2291,602 @@ function atualizarContadorCozinha() {
             }
         }
 
-        // 1. Carrega os selects do PDV baseados na lista de pratos do cardápio
-function carregarSelectsPDV() {
-    const selCuscuz = document.getElementById('pdv-select-cuscuz');
-    const selMarmita = document.getElementById('pdv-select-marmita');
-    const selSobremesa = document.getElementById('pdv-select-sobremesa');
-    const selBebida = document.getElementById('pdv-select-bebida');
+        function carregarSelectsPDV() {
+            const selCuscuz = document.getElementById('pdv-select-cuscuz');
+            const selMarmita = document.getElementById('pdv-select-marmita');
+            const selSobremesa = document.getElementById('pdv-select-sobremesa');
+            const selBebida = document.getElementById('pdv-select-bebida');
 
-    if(!selCuscuz || !selMarmita || !selSobremesa || !selBebida) return;
+            if(!selCuscuz || !selMarmita || !selSobremesa || !selBebida) return;
 
-    selCuscuz.innerHTML = '<option value="">-- Selecione o Cuscuz --</option>';
-    selMarmita.innerHTML = '<option value="">-- Selecione a Marmita --</option>';
-    selSobremesa.innerHTML = '<option value="">-- Selecione a Sobremesa --</option>';
-    selBebida.innerHTML = '<option value="">-- Selecione a Bebida / Outros --</option>';
+            selCuscuz.innerHTML = '<option value="">-- Selecione o Cuscuz --</option>';
+            selMarmita.innerHTML = '<option value="">-- Selecione a Marmita --</option>';
+            selSobremesa.innerHTML = '<option value="">-- Selecione a Sobremesa --</option>';
+            selBebida.innerHTML = '<option value="">-- Selecione a Bebida / Outros --</option>';
 
-    if (typeof cardapio === 'undefined' || !cardapio) return;
+            if (typeof cardapio === 'undefined' || !cardapio) return;
 
-    cardapio.forEach(p => {
-        const precoNum = Number(p.preco || 0);
-        const opt = `<option value="${p.id}">${p.nome || 'Prato'} (${p.tamanho || 'Único'}) - R$ ${precoNum.toFixed(2)}</option>`;
-        
-        const cat = (p.categoria || '').toLowerCase();
-        if(cat.includes('cuscuz')) {
-            selCuscuz.innerHTML += opt;
-        } else if(cat.includes('marmita')) {
-            selMarmita.innerHTML += opt;
-        } else if(cat.includes('sobremesa')) {
-            selSobremesa.innerHTML += opt;
-        } else {
-            selBebida.innerHTML += opt;
-        }
-    });
-}
-
-// 2. Adiciona item selecionado no select para o carrinho do PDV
-function adicionarItemPorSelect(selectId, qtdId) {
-    const sel = document.getElementById(selectId);
-    const qtdEl = document.getElementById(qtdId);
-    
-    if(!sel || !sel.value) {
-        alert('Selecione um item válido dessa categoria!');
-        return;
-    }
-
-    const idItem = sel.value;
-    const qtd = parseInt(qtdEl ? qtdEl.value : 1) || 1;
-    
-    // Busca o item considerando ID como string ou número
-    const item = cardapio.find(i => String(i.id) === String(idItem));
-    if(!item) {
-        alert('Item não encontrado no cardápio.');
-        return;
-    }
-
-    const precoUnit = Number(item.preco || 0);
-
-    if (typeof carrinho === 'undefined') {
-        window.carrinho = [];
-    }
-
-    carrinho.push({ 
-        ...item, 
-        qtdCarrinho: qtd, 
-        totalItem: precoUnit * qtd 
-    });
-
-    renderizarCarrinho();
-    sel.value = '';
-    if (qtdEl) qtdEl.value = '1';
-}
-
-// 3. Renderiza a lista de itens no carrinho do PDV
-function renderizarCarrinho() {
-    const box = document.getElementById('carrinho-itens');
-    if(!box) return;
-    
-    box.innerHTML = '';
-    
-    if(!carrinho || carrinho.length === 0) {
-        box.innerHTML = '<p class="text-[11px] text-slate-400 italic">Nenhum produto adicionado.</p>';
-        atualizarTotalPDV(); 
-        return;
-    }
-
-    carrinho.forEach((c, idx) => {
-        const precoUnit = Number(c.preco || 0);
-        const totalIt = Number(c.totalItem || 0);
-        
-        box.innerHTML += `
-            <div class="flex justify-between items-center py-1 text-[11px] border-b border-slate-100">
-                <div>
-                    <p class="font-bold text-slate-800">${c.nome || 'Item'} (${c.tamanho || 'Único'})</p>
-                    <p class="text-slate-500">${c.qtdCarrinho || 1}x R$ ${precoUnit.toFixed(2)}</p>
-                </div>
-                <div class="flex items-center space-x-1.5">
-                    <span class="font-extrabold text-slate-800">R$ ${totalIt.toFixed(2)}</span>
-                    <button onclick="removerItemCarrinho(${idx})" class="text-rose-600 font-bold px-1 py-0.5 hover:bg-rose-50 rounded">✕</button>
-                </div>
-            </div>
-        `;
-    });
-    atualizarTotalPDV();
-}
-
-// 4. Remove item do carrinho
-function removerItemCarrinho(idx) {
-    if (typeof carrinho !== 'undefined') {
-        carrinho.splice(idx, 1);
-        renderizarCarrinho();
-    }
-}
-
-// 5. Atualiza os totais e taxas da tela do PDV
-function atualizarTotalPDV() {
-    if (typeof carrinho === 'undefined') return;
-    
-    const subtotal = carrinho.reduce((acc, i) => acc + Number(i.totalItem || 0), 0);
-    const taxaEl = document.getElementById('pdv-taxa');
-    const taxa = taxaEl ? parseFloat(taxaEl.value) || 0 : 0;
-    
-    const totalEl = document.getElementById('pdv-total-txt');
-    if(totalEl) totalEl.innerText = `R$ ${(subtotal + taxa).toFixed(2)}`;
-    
-    calcularTroco();
-}
-
-// 6. Mostra ou esconde o campo de troco dependendo da forma de pagamento
-function toggleTroco(val) {
-    const box = document.getElementById('box-troco');
-    if(box) {
-        if(val === 'DINHEIRO') {
-            box.classList.remove('hidden');
-        } else {
-            box.classList.add('hidden');
-        }
-    }
-}
-
-// 7. Calcula o troco em tempo real
-function calcularTroco() {
-    if (typeof carrinho === 'undefined') return;
-    
-    const subtotal = carrinho.reduce((acc, i) => acc + Number(i.totalItem || 0), 0);
-    const taxaEl = document.getElementById('pdv-taxa');
-    const taxa = taxaEl ? parseFloat(taxaEl.value) || 0 : 0;
-    const total = subtotal + taxa;
-    
-    const pagoEl = document.getElementById('pdv-valor-pago');
-    const pago = pagoEl ? parseFloat(pagoEl.value) || 0 : 0;
-    const troco = pago - total;
-    
-    const txt = document.getElementById('pdv-troco-txt');
-    if(txt) {
-        if(pago === 0) {
-            txt.innerText = '';
-            return;
-        }
-        if(troco >= 0) {
-            txt.innerText = `Troco: R$ ${troco.toFixed(2)}`;
-            txt.className = 'text-[11px] font-bold text-emerald-700';
-        } else {
-            txt.innerText = `Faltam: R$ ${Math.abs(troco).toFixed(2)}`;
-            txt.className = 'text-[11px] font-bold text-rose-600';
-        }
-    }
-}
-
-// 8. Função de Impressão de Comanda Corrigida
-function imprimirComanda(pedido) {
-    // Tratamento seguro da data do pedido
-    let dataHora = 'Data indisponível';
-    try {
-        const timestampNum = Number(pedido.id);
-        if (!isNaN(timestampNum)) {
-            dataHora = new Date(timestampNum).toLocaleString('pt-BR');
-        } else {
-            dataHora = new Date().toLocaleString('pt-BR');
-        }
-    } catch(e) {
-        dataHora = new Date().toLocaleString('pt-BR');
-    }
-
-    let trocoTxt = '';
-    const totalPedido = Number(pedido.total || 0);
-    const taxaPedido = Number(pedido.taxa || 0);
-    const subtotalPedido = totalPedido - taxaPedido;
-
-    if(pedido.pagamento === 'DINHEIRO' && pedido.trocoInfo) {
-        const valorPago = parseFloat(pedido.trocoInfo) || 0;
-        const troco = valorPago - totalPedido;
-        if(troco > 0) {
-            trocoTxt = `<br>Troco para: R$ ${valorPago.toFixed(2)} (Troco: R$ ${troco.toFixed(2)})`;
-        }
-    }
-
-    let tabelaItensHtml = '';
-    if (pedido.itens && Array.isArray(pedido.itens)) {
-        pedido.itens.forEach(i => {
-            tabelaItensHtml += `
-                <tr>
-                    <td style="padding: 3px 0; vertical-align: top;"><b>${i.qtdCarrinho || 1}x</b></td>
-                    <td style="padding: 3px 0; vertical-align: top;">${i.nome || 'Item'} (${i.tamanho || 'Único'})</td>
-                    <td style="padding: 3px 0; text-align: right; vertical-align: top;">R$ ${Number(i.totalItem || 0).toFixed(2)}</td>
-                </tr>
-            `;
-        });
-    }
-
-    const comandaBox = document.getElementById('comanda-impressao');
-    if (!comandaBox) return;
-
-    comandaBox.innerHTML = `
-        <div style="text-align: center; border-bottom: 1px dashed #000; padding-bottom: 6px; margin-bottom: 6px;">
-            <h2 style="font-size: 14px; font-weight: bold; margin: 0;">VIXE MAINHA</h2>
-            <p style="font-size: 10px; margin: 2px 0;">Marmitaria & Cuscuzeria Pro</p>
-            <p style="font-size: 9px; margin: 0;">--------------------------------</p>
-            <h3 style="font-size: 16px; font-weight: bold; margin: 4px 0;">PEDIDO #${pedido.numero || '0'}</h3>
-            <p style="font-size: 9px; margin: 0;">Data: ${dataHora}</p>
-        </div>
-
-        <div style="border-bottom: 1px dashed #000; padding-bottom: 6px; margin-bottom: 6px;">
-            <p style="margin: 2px 0;"><b>CLIENTE:</b> ${(pedido.cliente || 'CLIENTE').toUpperCase()}</p>
-            <p style="margin: 2px 0;"><b>TEL:</b> ${pedido.tel || 'Não informado'}</p>
-            <p style="margin: 2px 0;"><b>ENDEREÇO:</b> ${pedido.end || 'Balcão / Retirada'}</p>
-        </div>
-
-        <div style="border-bottom: 1px dashed #000; padding-bottom: 6px; margin-bottom: 6px;">
-            <p style="font-weight: bold; margin-bottom: 4px;">ITENS DO PEDIDO:</p>
-            <table style="width: 100%; border-collapse: collapse; font-size: 10px;">
-                ${tabelaItensHtml}
-            </table>
-        </div>
-
-        <div style="border-bottom: 1px dashed #000; padding-bottom: 6px; margin-bottom: 6px;">
-            <table style="width: 100%; font-size: 11px;">
-                <tr>
-                    <td>Subtotal:</td>
-                    <td style="text-align: right;">R$ ${subtotalPedido.toFixed(2)}</td>
-                </tr>
-                <tr>
-                    <td>Taxa de Entrega:</td>
-                    <td style="text-align: right;">R$ ${taxaPedido.toFixed(2)}</td>
-                </tr>
-                <tr style="font-weight: bold; font-size: 13px;">
-                    <td style="padding-top: 4px;">TOTAL:</td>
-                    <td style="text-align: right; padding-top: 4px;">R$ ${totalPedido.toFixed(2)}</td>
-                </tr>
-            </table>
-        </div>
-
-        <div style="text-align: center; padding-top: 2px;">
-            <p style="font-size: 11px; font-weight: bold; margin: 2px 0;">PAGAMENTO: ${pedido.pagamento || 'DINHEIRO'}${trocoTxt}</p>
-            <p style="font-size: 9px; margin-top: 8px;">Obrigado pela preferência!</p>
-        </div>
-    `;
-
-    window.print();
-}
-
-        async function finalizarPedidoPDV() {
-    const elCliente = document.getElementById('pdv-cliente');
-    const elTel = document.getElementById('pdv-tel');
-    const elEnd = document.getElementById('pdv-end');
-    const elPagamento = document.getElementById('pdv-pagamento');
-    const elTaxa = document.getElementById('pdv-taxa');
-
-    const cliente = elCliente ? elCliente.value.trim() : '';
-    const tel = elTel ? elTel.value.trim() : '';
-    const end = elEnd ? elEnd.value.trim() : '';
-    const pagamento = elPagamento ? elPagamento.value : 'DINHEIRO';
-    const taxa = elTaxa ? parseFloat(elTaxa.value) || 0 : 0;
-
-    if (!cliente || !end || !carrinho || carrinho.length === 0) {
-        alert('Preencha cliente, endereço e adicione itens no carrinho!');
-        return;
-    }
-
-    if (!db) {
-        console.error("Banco de dados não inicializado!");
-        alert("Erro de conexão com o banco de dados.");
-        return;
-    }
-
-    try {
-        const subtotal = carrinho.reduce((acc, i) => acc + (i.totalItem || 0), 0);
-        const total = subtotal + taxa;
-        const timestampId = String(Date.now());
-
-        // 1. Cria o objeto do novo pedido de balcão (Garantindo limpeza de undefined)
-        const novoPedido = {
-            id: timestampId,
-            numero: (Array.isArray(pedidos) ? pedidos.length : 0) + 101,
-            cliente: String(cliente),
-            tel: String(tel),
-            end: String(end),
-            itens: carrinho.map(c => ({
-                id: String(c.id || ''),
-                nome: String(c.nome || 'Item'),
-                tamanho: String(c.tamanho || 'M'),
-                qtdCarrinho: parseInt(c.qtd || c.qtdCarrinho || 1),
-                totalItem: parseFloat(c.totalItem || c.preco || 0)
-            })),
-            taxa: Number(taxa),
-            total: Number(total),
-            pagamento: String(pagamento),
-            status: 'preparacao', // Pedido de balcão já entra direto na preparação da cozinha
-            criadoEm: new Date().toISOString()
-        };
-
-        // Salva o pedido no Firebase (O onSnapshot da cozinha vai atualizar a tela sozinho)
-        await db.collection('pedidos').doc(timestampId).set(novoPedido);
-        console.log("Pedido de balcão salvo no Firebase:", timestampId);
-
-        // ⚠️ REMOVIDO DAQUI O "pedidos.push(novoPedido)" PARA EVITAR DUPLICIDADE NA COZINHA
-
-        // 2. Cria o lançamento correspondente no Caixa
-        const caixaId = String(Date.now() + 1);
-        const novoCaixa = {
-            id: caixaId,
-            data: new Date().toLocaleString('pt-BR'),
-            tipo: 'ENTRADA',
-            descricao: `Venda Pedido #${novoPedido.numero}\n${cliente}`,
-            pagamento,
-            valor: total,
-            taxa
-        };
-
-        // Salva o caixa no Firebase
-        await db.collection('caixa').doc(caixaId).set(novoCaixa);
-        console.log("Caixa atualizado no Firebase");
-
-        if (typeof caixa !== 'undefined' && Array.isArray(caixa)) {
-            caixa.unshift(novoCaixa);
+            cardapio.forEach(p => {
+                const precoLabel = formatarPrecoPrato(p);
+                const opt = `<option value="${p.id}">${p.nome || 'Prato'} (${p.tamanho || 'Único'}) - ${precoLabel}</option>`;
+                
+                const cat = (p.categoria || '').toLowerCase();
+                if(cat.includes('cuscuz')) {
+                    selCuscuz.innerHTML += opt;
+                } else if(cat.includes('marmita')) {
+                    selMarmita.innerHTML += opt;
+                } else if(cat.includes('sobremesa')) {
+                    selSobremesa.innerHTML += opt;
+                } else {
+                    selBebida.innerHTML += opt;
+                }
+            });
         }
 
-        if (typeof salvarDadosLocal === 'function') {
-            salvarDadosLocal();
-        }
+        function adicionarMarmitaPorSelect() {
+            const sel = document.getElementById('pdv-select-marmita');
+            const qtdP = parseInt(document.getElementById('pdv-qtd-marmita-p')?.value, 10) || 0;
+            const qtdM = parseInt(document.getElementById('pdv-qtd-marmita-m')?.value, 10) || 0;
+            const qtdG = parseInt(document.getElementById('pdv-qtd-marmita-g')?.value, 10) || 0;
 
-        // 3. Imprime a comanda se a função existir
-        if (typeof imprimirComanda === 'function') {
-            imprimirComanda(novoPedido);
-        }
-
-        // 4. Limpa a tela e o carrinho para uma nova venda
-        carrinho = [];
-        if (elCliente) elCliente.value = '';
-        if (elTel) elTel.value = '';
-        if (elEnd) elEnd.value = '';
-        
-        const elValorPago = document.getElementById('pdv-valor-pago');
-        if (elValorPago) elValorPago.value = '';
-
-        if (typeof renderizarCarrinho === 'function') renderizarCarrinho();
-        if (typeof renderizarCaixa === 'function') renderizarCaixa();
-        
-        // Redireciona para a aba da cozinha para acompanhar o preparo
-        if (typeof mudarAba === 'function') {
-            mudarAba('cozinha');
-        }
-
-        console.log("Venda de balcão finalizada com sucesso!");
-
-    } catch (error) {
-        console.error("Erro ao finalizar venda no PDV:", error);
-        alert("Erro ao finalizar a venda. Verifique o console (F12).");
-    }
-}
-       function renderizarCozinha(dataFiltroCustom = null) {
-    const colunas = ['pendente', 'preparacao', 'entrega', 'finalizado'];
-    const hojeStr = obterDataAtualStr();
-    const dataAlvo = dataFiltroCustom || hojeStr;
-
-    const tituloEl = document.getElementById('titulo-cozinha-status');
-    if (tituloEl) {
-        if(dataFiltroCustom) {
-            tituloEl.innerText = `Exibindo Comandas do dia: ${dataFiltroCustom}`;
-        } else {
-            tituloEl.innerText = `Exibindo Comandas de Hoje (${hojeStr})`;
-        }
-    }
-    
-    // BLINDAGEM CONTRA DUPLICIDADE: Remove IDs repetidos do array global de pedidos antes de processar
-    const idsUnicos = new Set();
-    const pedidosUnicos = [];
-    if (typeof pedidos !== 'undefined' && Array.isArray(pedidos)) {
-        pedidos.forEach(p => {
-            const pId = String(p.id);
-            if (!idsUnicos.has(pId)) {
-                idsUnicos.add(pId);
-                pedidosUnicos.push(p);
+            if(!sel || !sel.value) {
+                alert('Selecione uma marmita válida!');
+                return;
             }
-        });
-    }
-    
-    colunas.forEach(st => {
-        const box = document.getElementById(`coluna-${st}`);
-        const countBadge = document.getElementById(`count-${st}`);
-        if(!box) return;
-        
-        box.innerHTML = '';
-        
-        const filtrados = pedidosUnicos.filter(p => {
-            if (!p.status) return false;
+
+            const tamanhosComQtd = [
+                { tam: 'P', qtd: qtdP },
+                { tam: 'M', qtd: qtdM },
+                { tam: 'G', qtd: qtdG }
+            ].filter(entry => entry.qtd > 0);
+
+            if(tamanhosComQtd.length === 0) {
+                alert('Informe a quantidade (maior que 0) em pelo menos um tamanho (P, M ou G)!');
+                return;
+            }
+
+            const idItem = sel.value;
+            const item = cardapio.find(i => String(i.id) === String(idItem));
+
+            if(!item) {
+                alert('Marmita não encontrada no cardápio.');
+                return;
+            }
+
+            if (typeof carrinho === 'undefined') {
+                window.carrinho = [];
+            }
+
+            tamanhosComQtd.forEach(entry => {
+                const precoUnit = obterPrecoMarmitaPorTamanho(item, entry.tam);
+                carrinho.push({
+                    ...item,
+                    aPartirDe: false,
+                    preco: precoUnit,
+                    tamanho: entry.tam,
+                    qtdCarrinho: entry.qtd,
+                    totalItem: precoUnit * entry.qtd
+                });
+            });
+
+            renderizarCarrinho();
+            sel.value = '';
+            ['p', 'm', 'g'].forEach(tam => {
+                const inputTam = document.getElementById(`pdv-qtd-marmita-${tam}`);
+                if (inputTam) inputTam.value = '';
+            });
+        }
+
+        function adicionarItemPorSelect(selectId, qtdId) {
+            const sel = document.getElementById(selectId);
+            const qtdEl = document.getElementById(qtdId);
             
-            // Padroniza a comparação do status (minúsculas)
-            const statusPedido = String(p.status).toLowerCase();
-            const colunaAlvo = st.toLowerCase();
+            if(!sel || !sel.value) {
+                alert('Selecione um item válido dessa categoria!');
+                return;
+            }
 
-            if (statusPedido !== colunaAlvo) return false;
+            const idItem = sel.value;
+            const qtd = parseInt(qtdEl ? qtdEl.value : 1) || 1;
+            
+            const item = cardapio.find(i => String(i.id) === String(idItem));
+            if(!item) {
+                alert('Item não encontrado no cardápio.');
+                return;
+            }
 
-            // Tratamento seguro para extrair a data do pedido
-            let dataPedidoStr = hojeStr;
+            const precoUnit = Number(item.preco || 0);
+
+            if (typeof carrinho === 'undefined') {
+                window.carrinho = [];
+            }
+
+            carrinho.push({ 
+                ...item, 
+                aPartirDe: false,
+                preco: precoUnit,
+                qtdCarrinho: qtd, 
+                totalItem: precoUnit * qtd 
+            });
+
+            renderizarCarrinho();
+            sel.value = '';
+            if (qtdEl) qtdEl.value = '1';
+        }
+
+        function renderizarCarrinho() {
+            const box = document.getElementById('carrinho-itens');
+            if(!box) return;
+            
+            box.innerHTML = '';
+            
+            if(!carrinho || carrinho.length === 0) {
+                box.innerHTML = '<p class="text-[11px] text-slate-400 italic">Nenhum produto adicionado.</p>';
+                atualizarTotalPDV(); 
+                return;
+            }
+
+            carrinho.forEach((c, idx) => {
+                const precoUnit = Number(c.preco || 0);
+                const totalIt = Number(c.totalItem || 0);
+                
+                box.innerHTML += `
+                    <div class="flex justify-between items-center py-1 text-[11px] border-b border-slate-100">
+                        <div>
+                            <p class="font-bold text-slate-800">${c.nome || 'Item'} (${c.tamanho || 'Único'})</p>
+                            <p class="text-slate-500">${c.qtdCarrinho || 1}x R$ ${precoUnit.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="font-extrabold text-slate-800">R$ ${totalIt.toFixed(2)}</span>
+                            <button onclick="removerItemCarrinho(${idx})" class="text-rose-600 font-bold px-1 py-0.5 hover:bg-rose-50 rounded">✕</button>
+                        </div>
+                    </div>
+                `;
+            });
+            atualizarTotalPDV();
+        }
+
+        function removerItemCarrinho(idx) {
+            if (typeof carrinho !== 'undefined') {
+                carrinho.splice(idx, 1);
+                renderizarCarrinho();
+            }
+        }
+
+        function atualizarTotalPDV() {
+            if (typeof carrinho === 'undefined') return;
+            
+            const subtotal = carrinho.reduce((acc, i) => acc + Number(i.totalItem || 0), 0);
+            const taxaEl = document.getElementById('pdv-taxa');
+            const taxa = taxaEl ? parseFloat(taxaEl.value) || 0 : 0;
+            
+            const totalEl = document.getElementById('pdv-total-txt');
+            if(totalEl) totalEl.innerText = `R$ ${(subtotal + taxa).toFixed(2)}`;
+            
+            calcularTroco();
+        }
+
+        function toggleTroco(val) {
+            const box = document.getElementById('box-troco');
+            if(box) {
+                if(val === 'DINHEIRO') {
+                    box.classList.remove('hidden');
+                } else {
+                    box.classList.add('hidden');
+                }
+            }
+        }
+
+        function calcularTroco() {
+            if (typeof carrinho === 'undefined') return;
+            
+            const subtotal = carrinho.reduce((acc, i) => acc + Number(i.totalItem || 0), 0);
+            const taxaEl = document.getElementById('pdv-taxa');
+            const taxa = taxaEl ? parseFloat(taxaEl.value) || 0 : 0;
+            const total = subtotal + taxa;
+            
+            const pagoEl = document.getElementById('pdv-valor-pago');
+            const pago = pagoEl ? parseFloat(pagoEl.value) || 0 : 0;
+            const troco = pago - total;
+            
+            const txt = document.getElementById('pdv-troco-txt');
+            if(txt) {
+                if(pago === 0) {
+                    txt.innerText = '';
+                    return;
+                }
+                if(troco >= 0) {
+                    txt.innerText = `Troco: R$ ${troco.toFixed(2)}`;
+                    txt.className = 'text-[11px] font-bold text-emerald-700';
+                } else {
+                    txt.innerText = `Faltam: R$ ${Math.abs(troco).toFixed(2)}`;
+                    txt.className = 'text-[11px] font-bold text-rose-600';
+                }
+            }
+        }
+
+        function imprimirComanda(pedido) {
+            let dataHora = 'Data indisponível';
             try {
-                const timestampNum = Number(p.id);
+                const timestampNum = Number(pedido.id);
                 if (!isNaN(timestampNum)) {
-                    dataPedidoStr = new Date(timestampNum).toLocaleDateString('pt-BR');
-                } else if (p.data) {
-                    dataPedidoStr = String(p.data).split(' ')[0];
+                    dataHora = new Date(timestampNum).toLocaleString('pt-BR');
+                } else {
+                    dataHora = new Date().toLocaleString('pt-BR');
                 }
             } catch(e) {
-                dataPedidoStr = hojeStr;
+                dataHora = new Date().toLocaleString('pt-BR');
             }
 
-            // Se tem filtro customizado, respeita a data alvo
-            if (dataFiltroCustom) {
-                return dataPedidoStr === dataAlvo;
+            let trocoTxt = '';
+            const totalPedido = Number(pedido.total || 0);
+            const taxaPedido = Number(pedido.taxa || 0);
+            const subtotalPedido = totalPedido - taxaPedido;
+
+            if(pedido.pagamento === 'DINHEIRO' && pedido.trocoInfo) {
+                const valorPago = parseFloat(pedido.trocoInfo) || 0;
+                const troco = valorPago - totalPedido;
+                if(troco > 0) {
+                    trocoTxt = `<br>Troco para: R$ ${valorPago.toFixed(2)} (Troco: R$ ${troco.toFixed(2)})`;
+                }
             }
 
-            // Para pedidos finalizados na visualização padrão de hoje, 
-            // validamos se são de hoje ou mantemos flexível caso o ID seja string
-            if (colunaAlvo === 'finalizado') {
-                return dataPedidoStr === hojeStr || true; // 'true' garante que não oculte caso o ID use outro formato
-            }
-
-            return true;
-        });
-        
-        if(countBadge) countBadge.innerText = filtrados.length;
-
-        if(filtrados.length === 0) {
-            box.innerHTML = '<p class="text-[11px] text-slate-400 italic text-center py-6">Nenhum pedido nesta fase.</p>';
-            return;
-        }
-
-        filtrados.forEach(p => {
-            let htmlItensCard = '';
-            if (p.itens && Array.isArray(p.itens)) {
-                p.itens.forEach(it => {
-                    htmlItensCard += `
-                        <div class="flex justify-between items-center text-[11px] py-1 border-b border-slate-100 last:border-0">
-                            <span class="font-bold text-slate-800">● ${it.qtdCarrinho || 1}x ${it.nome || 'Item'} <span class="text-slate-500 font-normal">(${it.tamanho || 'Único'})</span></span>
-                            <span class="font-semibold text-slate-600">R$ ${Number(it.totalItem || 0).toFixed(2)}</span>
-                        </div>
+            let tabelaItensHtml = '';
+            if (pedido.itens && Array.isArray(pedido.itens)) {
+                pedido.itens.forEach(i => {
+                    tabelaItensHtml += `
+                        <tr>
+                            <td style="padding: 3px 0; vertical-align: top;"><b>${i.qtdCarrinho || 1}x</b></td>
+                            <td style="padding: 3px 0; vertical-align: top;">${i.nome || 'Item'} (${i.tamanho || 'Único'})</td>
+                            <td style="padding: 3px 0; text-align: right; vertical-align: top;">R$ ${Number(i.totalItem || 0).toFixed(2)}</td>
+                        </tr>
                     `;
                 });
             }
 
-            let trocoStr = '';
-            const totalPedido = Number(p.total || 0);
-            if(p.pagamento === 'DINHEIRO' && p.trocoInfo) {
-                const vPago = parseFloat(p.trocoInfo) || 0;
-                const vTroco = vPago - totalPedido;
-                trocoStr = ` (Troco p/ R$ ${vPago.toFixed(2)} ➔ Troco: R$ ${vTroco.toFixed(2)})`;
-            }
+            const comandaBox = document.getElementById('comanda-impressao');
+            if (!comandaBox) return;
 
-            box.innerHTML += `
-                <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
-                    <div class="bg-slate-900 text-white p-2.5 flex justify-between items-center">
-                        <div>
-                            <span class="bg-amber-400 text-slate-950 font-black text-[10px] px-1.5 py-0.5 rounded">#${p.numero || '0'}</span>
-                            <span class="font-extrabold text-xs ml-1.5 text-slate-100">${p.cliente || 'Cliente'}</span>
-                        </div>
-                        <div class="flex items-center space-x-1">
-                            <button onclick="imprimirComandaPorId('${p.id}')" title="Imprimir Comanda" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-1 rounded font-bold text-[10px] transition">🖨️</button>
-                            <button onclick="verDetalhesPedido('${p.id}')" title="Detalhes do Pedido" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-1 rounded font-bold text-[10px] transition">🔍</button>
-                        </div>
-                    </div>
+            comandaBox.innerHTML = `
+                <div style="text-align: center; border-bottom: 1px dashed #000; padding-bottom: 6px; margin-bottom: 6px;">
+                    <h2 style="font-size: 14px; font-weight: bold; margin: 0;">VIXE MAINHA</h2>
+                    <p style="font-size: 10px; margin: 2px 0;">Marmitaria & Cuscuzeria Pro</p>
+                    <p style="font-size: 9px; margin: 0;">--------------------------------</p>
+                    <h3 style="font-size: 16px; font-weight: bold; margin: 4px 0;">PEDIDO #${pedido.numero || '0'}</h3>
+                    <p style="font-size: 9px; margin: 0;">Data: ${dataHora}</p>
+                </div>
 
-                    <div class="p-3 space-y-2.5">
-                        <div class="bg-slate-50 p-2 rounded-lg border border-slate-200/80">
-                            <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-1">Itens Solicitados:</p>
-                            <div class="space-y-0.5 max-h-36 overflow-y-auto pr-1">
-                                ${htmlItensCard}
-                            </div>
-                        </div>
+                <div style="border-bottom: 1px dashed #000; padding-bottom: 6px; margin-bottom: 6px;">
+                    <p style="margin: 2px 0;"><b>CLIENTE:</b> ${(pedido.cliente || 'CLIENTE').toUpperCase()}</p>
+                    <p style="margin: 2px 0;"><b>TEL:</b> ${pedido.tel || 'Não informado'}</p>
+                    <p style="margin: 2px 0;"><b>ENDEREÇO:</b> ${pedido.end || 'Balcão / Retirada'}</p>
+                </div>
 
-                        <div class="space-y-1 text-[11px] text-slate-700">
-                            <p class="flex items-start space-x-1">
-                                <span class="flex-shrink-0">📍</span>
-                                <span class="font-semibold text-slate-900 leading-snug">${p.end || 'Endereço não informado'}</span>
-                            </p>
-                            ${p.tel ? `<p class="flex items-center space-x-1"><span class="flex-shrink-0">📞</span><span class="text-slate-600">${p.tel}</span></p>` : ''}
-                            <p class="flex items-center space-x-1">
-                                <span class="flex-shrink-0">💳</span>
-                                <span class="font-bold text-slate-800">${p.pagamento || 'DINHEIRO'}${trocoStr}</span>
-                            </p>
-                        </div>
+                <div style="border-bottom: 1px dashed #000; padding-bottom: 6px; margin-bottom: 6px;">
+                    <p style="font-weight: bold; margin-bottom: 4px;">ITENS DO PEDIDO:</p>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 10px;">
+                        ${tabelaItensHtml}
+                    </table>
+                </div>
 
-                        <div class="flex justify-between items-center pt-2 border-t border-slate-100 text-xs">
-                            <span class="text-slate-500 font-bold">Total + Entrega:</span>
-                            <span class="text-sm font-extrabold text-emerald-600">R$ ${totalPedido.toFixed(2)}</span>
-                        </div>
-                    </div>
+                <div style="border-bottom: 1px dashed #000; padding-bottom: 6px; margin-bottom: 6px;">
+                    <table style="width: 100%; font-size: 11px;">
+                        <tr>
+                            <td>Subtotal:</td>
+                            <td style="text-align: right;">R$ ${subtotalPedido.toFixed(2)}</td>
+                        </tr>
+                        <tr>
+                            <td>Taxa de Entrega:</td>
+                            <td style="text-align: right;">R$ ${taxaPedido.toFixed(2)}</td>
+                        </tr>
+                        <tr style="font-weight: bold; font-size: 13px;">
+                            <td style="padding-top: 4px;">TOTAL:</td>
+                            <td style="text-align: right; padding-top: 4px;">R$ ${totalPedido.toFixed(2)}</td>
+                        </tr>
+                    </table>
+                </div>
 
-                    <div class="p-2.5 bg-slate-50 border-t border-slate-100 space-y-2">
-                        ${st === 'pendente' ? `
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="recusarPedidoOnline('${p.id}')" class="bg-rose-100 text-rose-700 hover:bg-rose-200 font-extrabold py-2 rounded-lg text-xs transition border border-rose-200">✖ Recusar</button>
-                                <button onclick="aceitarPedidoOnline('${p.id}')" class="bg-emerald-600 text-white hover:bg-emerald-700 font-extrabold py-2 rounded-lg text-xs shadow-md shadow-emerald-600/20 transition">✔ Aceitar</button>
-                            </div>
-                        ` : ''}
-
-                        ${st === 'preparacao' ? `
-                            <button onclick="mudarStatusPedido('${p.id}', 'entrega')" class="w-full bg-sky-600 text-white hover:bg-sky-700 font-extrabold py-2 rounded-lg text-xs shadow-md shadow-sky-600/20 transition flex items-center justify-center space-x-1">
-                                <span>Saiu para Entrega</span>
-                                <span>➔</span>
-                            </button>
-                        ` : ''}
-
-                        ${st === 'entrega' ? `
-                            <button onclick="mudarStatusPedido('${p.id}', 'finalizado')" class="w-full bg-emerald-600 text-white hover:bg-emerald-700 font-extrabold py-2 rounded-lg text-xs shadow-md shadow-emerald-600/20 transition flex items-center justify-center space-x-1">
-                                <span>✔ Concluir Entrega</span>
-                            </button>
-                        ` : ''}
-
-                        ${st === 'finalizado' ? `
-                            <div class="bg-emerald-100/80 text-emerald-800 text-[10px] font-bold py-1.5 px-2 rounded-lg text-center border border-emerald-200">
-                                ✔ Pedido Entregue com Sucesso
-                            </div>
-                        ` : ''}
-
-                        <!-- Botão universal de cancelar para pedidos que ainda não foram finalizados -->
-                        ${st !== 'finalizado' ? `
-                            <button onclick="cancelarPedidoCozinha('${p.id}')" class="w-full bg-red-50 text-red-600 hover:bg-red-100 font-bold py-1.5 rounded-lg text-[11px] transition border border-red-200 flex items-center justify-center space-x-1">
-                                <span>🗑️ Cancelar Pedido / Desistência</span>
-                            </button>
-                        ` : ''}
-                    </div>
+                <div style="text-align: center; padding-top: 2px;">
+                    <p style="font-size: 11px; font-weight: bold; margin: 2px 0;">PAGAMENTO: ${pedido.pagamento || 'DINHEIRO'}${trocoTxt}</p>
+                    <p style="font-size: 9px; margin-top: 8px;">Obrigado pela preferência!</p>
                 </div>
             `;
-        });
-    });
-}
 
-        async function cancelarPedidoCozinha(pedidoId) {
-    if (!confirm("Tem certeza que deseja cancelar este pedido por desistência do cliente?")) {
-        return;
-    }
-
-    if (!db) {
-        alert("Erro: Banco de dados não conectado.");
-        return;
-    }
-
-    try {
-        // Opção 1: Deletar do Firestore (ou você pode atualizar o status para 'cancelado' se preferir guardar histórico)
-        await db.collection('pedidos').doc(String(pedidoId)).delete();
-        
-        // Remove também do array local imediatamente para atualizar a tela sem atraso
-        if (typeof pedidos !== 'undefined' && Array.isArray(pedidos)) {
-            pedidos = pedidos.filter(p => String(p.id) !== String(pedidoId));
+            window.print();
         }
 
-        // Re-renderiza a cozinha e atualiza o contador
-        if (typeof renderizarCozinha === 'function') renderizarCozinha();
-        if (typeof atualizarContadorCozinha === 'function') atualizarContadorCozinha();
+        async function finalizarPedidoPDV() {
+            const elCliente = document.getElementById('pdv-cliente');
+            const elTel = document.getElementById('pdv-tel');
+            const elEnd = document.getElementById('pdv-end');
+            const elPagamento = document.getElementById('pdv-pagamento');
+            const elTaxa = document.getElementById('pdv-taxa');
 
-        console.log(`Pedido ${pedidoId} cancelado e removido com sucesso.`);
-        alert("Pedido cancelado com sucesso.");
-    } catch (error) {
-        console.error("Erro ao cancelar pedido:", error);
-        alert("Não foi possível cancelar o pedido. Verifique o console.");
-    }
-}
+            const cliente = elCliente ? elCliente.value.trim() : '';
+            const tel = elTel ? elTel.value.trim() : '';
+            const end = elEnd ? elEnd.value.trim() : '';
+            const pagamento = elPagamento ? elPagamento.value : 'DINHEIRO';
+            const taxa = elTaxa ? parseFloat(elTaxa.value) || 0 : 0;
+
+            if (!cliente || !end || !carrinho || carrinho.length === 0) {
+                alert('Preencha cliente, endereço e adicione itens no carrinho!');
+                return;
+            }
+
+            if (!db) {
+                alert("Erro de conexão com o banco de dados.");
+                return;
+            }
+
+            try {
+                const subtotal = carrinho.reduce((acc, i) => acc + (i.totalItem || 0), 0);
+                const total = subtotal + taxa;
+                const timestampId = String(Date.now());
+
+                const novoPedido = {
+                    id: timestampId,
+                    numero: (Array.isArray(pedidos) ? pedidos.length : 0) + 101,
+                    cliente: String(cliente),
+                    tel: String(tel),
+                    end: String(end),
+                    itens: carrinho.map(c => ({
+                        id: String(c.id || ''),
+                        nome: String(c.nome || 'Item'),
+                        tamanho: String(c.tamanho || 'M'),
+                        qtdCarrinho: parseInt(c.qtd || c.qtdCarrinho || 1),
+                        totalItem: parseFloat(c.totalItem || c.preco || 0)
+                    })),
+                    taxa: Number(taxa),
+                    total: Number(total),
+                    pagamento: String(pagamento),
+                    status: 'preparacao',
+                    criadoEm: new Date().toISOString()
+                };
+
+                await db.collection('pedidos').doc(timestampId).set(novoPedido);
+
+                const caixaId = String(Date.now() + 1);
+                const novoCaixa = {
+                    id: caixaId,
+                    data: new Date().toLocaleString('pt-BR'),
+                    tipo: 'ENTRADA',
+                    descricao: `Venda Pedido #${novoPedido.numero}\n${cliente}`,
+                    pagamento,
+                    valor: total,
+                    taxa
+                };
+
+                await db.collection('caixa').doc(caixaId).set(novoCaixa);
+
+                if (typeof caixa !== 'undefined' && Array.isArray(caixa)) {
+                    caixa.unshift(novoCaixa);
+                }
+
+                if (typeof salvarDadosLocal === 'function') {
+                    salvarDadosLocal();
+                }
+
+                if (typeof imprimirComanda === 'function') {
+                    imprimirComanda(novoPedido);
+                }
+
+                carrinho = [];
+                if (elCliente) elCliente.value = '';
+                if (elTel) elTel.value = '';
+                if (elEnd) elEnd.value = '';
+                
+                const elValorPago = document.getElementById('pdv-valor-pago');
+                if (elValorPago) elValorPago.value = '';
+
+                if (typeof renderizarCarrinho === 'function') renderizarCarrinho();
+                if (typeof renderizarCaixa === 'function') renderizarCaixa();
+                
+                if (typeof mudarAba === 'function') {
+                    mudarAba('cozinha');
+                }
+
+            } catch (error) {
+                console.error("Erro ao finalizar venda no PDV:", error);
+                alert("Erro ao finalizar a venda. Verifique o console (F12).");
+            }
+        }
+
+        function renderizarCozinha(dataFiltroCustom = null) {
+            const colunas = ['pendente', 'preparacao', 'entrega', 'finalizado'];
+            const hojeStr = obterDataAtualStr();
+            const dataAlvo = dataFiltroCustom || hojeStr;
+
+            const tituloEl = document.getElementById('titulo-cozinha-status');
+            if (tituloEl) {
+                if(dataFiltroCustom) {
+                    tituloEl.innerText = `Exibindo Comandas do dia: ${dataFiltroCustom}`;
+                } else {
+                    tituloEl.innerText = `Exibindo Comandas de Hoje (${hojeStr})`;
+                }
+            }
+            
+            const idsUnicos = new Set();
+            const pedidosUnicos = [];
+            if (typeof pedidos !== 'undefined' && Array.isArray(pedidos)) {
+                pedidos.forEach(p => {
+                    const pId = String(p.id);
+                    if (!idsUnicos.has(pId)) {
+                        idsUnicos.add(pId);
+                        pedidosUnicos.push(p);
+                    }
+                });
+            }
+            
+            colunas.forEach(st => {
+                const box = document.getElementById(`coluna-${st}`);
+                const countBadge = document.getElementById(`count-${st}`);
+                if(!box) return;
+                
+                box.innerHTML = '';
+                
+                const filtrados = pedidosUnicos.filter(p => {
+                    if (!p.status) return false;
+                    
+                    const statusPedido = String(p.status).toLowerCase();
+                    const colunaAlvo = st.toLowerCase();
+
+                    if (statusPedido !== colunaAlvo) return false;
+
+                    let dataPedidoStr = hojeStr;
+                    try {
+                        const timestampNum = Number(p.id);
+                        if (!isNaN(timestampNum)) {
+                            dataPedidoStr = new Date(timestampNum).toLocaleDateString('pt-BR');
+                        } else if (p.data) {
+                            dataPedidoStr = String(p.data).split(' ')[0];
+                        }
+                    } catch(e) {
+                        dataPedidoStr = hojeStr;
+                    }
+
+                    if (dataFiltroCustom) {
+                        return dataPedidoStr === dataAlvo;
+                    }
+
+                    if (colunaAlvo === 'finalizado') {
+                        return dataPedidoStr === hojeStr || true;
+                    }
+
+                    return true;
+                });
+                
+                if(countBadge) countBadge.innerText = filtrados.length;
+
+                if(filtrados.length === 0) {
+                    box.innerHTML = '<p class="text-[11px] text-slate-400 italic text-center py-6">Nenhum pedido nesta fase.</p>';
+                    return;
+                }
+
+                filtrados.forEach(p => {
+                    let htmlItensCard = '';
+                    if (p.itens && Array.isArray(p.itens)) {
+                        p.itens.forEach(it => {
+                            htmlItensCard += `
+                                <div class="flex justify-between items-center text-[11px] py-1 border-b border-slate-100 last:border-0">
+                                    <span class="font-bold text-slate-800">● ${it.qtdCarrinho || 1}x ${it.nome || 'Item'} <span class="text-slate-500 font-normal">(${it.tamanho || 'Único'})</span></span>
+                                    <span class="font-semibold text-slate-600">R$ ${Number(it.totalItem || 0).toFixed(2)}</span>
+                                </div>
+                            `;
+                        });
+                    }
+
+                    let trocoStr = '';
+                    const totalPedido = Number(p.total || 0);
+                    if(p.pagamento === 'DINHEIRO' && p.trocoInfo) {
+                        const vPago = parseFloat(p.trocoInfo) || 0;
+                        const vTroco = vPago - totalPedido;
+                        trocoStr = ` (Troco p/ R$ ${vPago.toFixed(2)} ➔ Troco: R$ ${vTroco.toFixed(2)})`;
+                    }
+
+                    box.innerHTML += `
+                        <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-lg transition">
+                            <div class="bg-slate-900 text-white p-2.5 flex justify-between items-center">
+                                <div>
+                                    <span class="bg-amber-400 text-slate-950 font-black text-[10px] px-1.5 py-0.5 rounded">#${p.numero || '0'}</span>
+                                    <span class="font-extrabold text-xs ml-1.5 text-slate-100">${p.cliente || 'Cliente'}</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <button onclick="imprimirComandaPorId('${p.id}')" title="Imprimir Comanda" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-1 rounded font-bold text-[10px] transition">🖨️</button>
+                                    <button onclick="verDetalhesPedido('${p.id}')" title="Detalhes do Pedido" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-1 rounded font-bold text-[10px] transition">🔍</button>
+                                </div>
+                            </div>
+
+                            <div class="p-3 space-y-2.5">
+                                <div class="bg-slate-50 p-2 rounded-lg border border-slate-200/80">
+                                    <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-1">Itens Solicitados:</p>
+                                    <div class="space-y-0.5 max-h-36 overflow-y-auto pr-1">
+                                        ${htmlItensCard}
+                                    </div>
+                                </div>
+
+                                <div class="space-y-1 text-[11px] text-slate-700">
+                                    <p class="flex items-start space-x-1">
+                                        <span class="flex-shrink-0">📍</span>
+                                        <span class="font-semibold text-slate-900 leading-snug">${p.end || 'Endereço não informado'}</span>
+                                    </p>
+                                    ${p.tel ? `<p class="flex items-center space-x-1"><span class="flex-shrink-0">📞</span><span class="text-slate-600">${p.tel}</span></p>` : ''}
+                                    <p class="flex items-center space-x-1">
+                                        <span class="flex-shrink-0">💳</span>
+                                        <span class="font-bold text-slate-800">${p.pagamento || 'DINHEIRO'}${trocoStr}</span>
+                                    </p>
+                                </div>
+
+                                <div class="flex justify-between items-center pt-2 border-t border-slate-100 text-xs">
+                                    <span class="text-slate-500 font-bold">Total + Entrega:</span>
+                                    <span class="text-sm font-extrabold text-emerald-600">R$ ${totalPedido.toFixed(2)}</span>
+                                </div>
+                            </div>
+
+                            <div class="p-2.5 bg-slate-50 border-t border-slate-100 space-y-2">
+                                ${st === 'pendente' ? `
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button onclick="recusarPedidoOnline('${p.id}')" class="bg-rose-100 text-rose-700 hover:bg-rose-200 font-extrabold py-2 rounded-lg text-xs transition border border-rose-200">✖ Recusar</button>
+                                        <button onclick="aceitarPedidoOnline('${p.id}')" class="bg-emerald-600 text-white hover:bg-emerald-700 font-extrabold py-2 rounded-lg text-xs shadow-md shadow-emerald-600/20 transition">✔ Aceitar</button>
+                                    </div>
+                                ` : ''}
+
+                                ${st === 'preparacao' ? `
+                                    <button onclick="mudarStatusPedido('${p.id}', 'entrega')" class="w-full bg-sky-600 text-white hover:bg-sky-700 font-extrabold py-2 rounded-lg text-xs shadow-md shadow-sky-600/20 transition flex items-center justify-center space-x-1">
+                                        <span>Saiu para Entrega</span>
+                                        <span>➔</span>
+                                    </button>
+                                ` : ''}
+
+                                ${st === 'entrega' ? `
+                                    <button onclick="mudarStatusPedido('${p.id}', 'finalizado')" class="w-full bg-emerald-600 text-white hover:bg-emerald-700 font-extrabold py-2 rounded-lg text-xs shadow-md shadow-emerald-600/20 transition flex items-center justify-center space-x-1">
+                                        <span>✔ Concluir Entrega</span>
+                                    </button>
+                                ` : ''}
+
+                                ${st === 'finalizado' ? `
+                                    <div class="bg-emerald-100/80 text-emerald-800 text-[10px] font-bold py-1.5 px-2 rounded-lg text-center border border-emerald-200">
+                                        ✔ Pedido Entregue com Sucesso
+                                    </div>
+                                ` : ''}
+
+                                ${st !== 'finalizado' ? `
+                                    <button onclick="cancelarPedidoCozinha('${p.id}')" class="w-full bg-red-50 text-red-600 hover:bg-red-100 font-bold py-1.5 rounded-lg text-[11px] transition border border-red-200 flex items-center justify-center space-x-1">
+                                        <span>🗑️ Cancelar Pedido / Desistência</span>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        async function cancelarPedidoCozinha(pedidoId) {
+            if (!confirm("Tem certeza que deseja cancelar este pedido por desistência do cliente?")) {
+                return;
+            }
+
+            if (!db) {
+                alert("Erro: Banco de dados não conectado.");
+                return;
+            }
+
+            try {
+                await db.collection('pedidos').doc(String(pedidoId)).delete();
+                
+                if (typeof pedidos !== 'undefined' && Array.isArray(pedidos)) {
+                    pedidos = pedidos.filter(p => String(p.id) !== String(pedidoId));
+                }
+
+                if (typeof renderizarCozinha === 'function') renderizarCozinha();
+                if (typeof atualizarContadorCozinha === 'function') atualizarContadorCozinha();
+
+                alert("Pedido cancelado com sucesso.");
+            } catch (error) {
+                console.error("Erro ao cancelar pedido:", error);
+                alert("Não foi possível cancelar o pedido. Verifique o console.");
+            }
+        }
 
         function filtrarComandasCozinhaHistorico() {
             const val = document.getElementById('filtro-data-cozinha').value;
@@ -2571,150 +2902,111 @@ function imprimirComanda(pedido) {
         }
 
         async function aceitarPedidoOnline(id) {
-    if (!db) {
-        console.error("Banco de dados não inicializado!");
-        return;
-    }
+            if (!db) return;
 
-    // Converte o ID para string para garantir que ache o pedido independente do tipo
-    const idStr = String(id);
-    const p = pedidos.find(i => String(i.id) === idStr);
-    
-    if (!p) {
-        console.error("Pedido não encontrado na lista local:", id);
-        alert("Erro: Pedido não encontrado.");
-        return;
-    }
+            const idStr = String(id);
+            const p = pedidos.find(i => String(i.id) === idStr);
+            
+            if (!p) {
+                alert("Erro: Pedido não encontrado.");
+                return;
+            }
 
-    try {
-        // 1. Atualiza o status do pedido para 'preparacao' no Firebase
-        p.status = 'preparacao';
-        await db.collection('pedidos').doc(idStr).update({
-            status: 'preparacao'
-        });
-        console.log("Pedido atualizado para preparação no Firebase:", idStr);
+            try {
+                p.status = 'preparacao';
+                await db.collection('pedidos').doc(idStr).update({
+                    status: 'preparacao'
+                });
 
-        // 2. Lança a entrada correspondente no Caixa
-        const novoCaixa = {
-            id: String(Date.now()),
-            data: new Date().toLocaleString('pt-BR'),
-            tipo: 'ENTRADA',
-            descricao: `Venda Online #${p.numero || '0'} - ${p.cliente || 'Cliente'}`,
-            pagamento: p.pagamento || 'DINHEIRO',
-            valor: Number(p.total || 0),
-            taxa: Number(p.taxa || 0)
-        };
+                const novoCaixa = {
+                    id: String(Date.now()),
+                    data: new Date().toLocaleString('pt-BR'),
+                    tipo: 'ENTRADA',
+                    descricao: `Venda Online #${p.numero || '0'} - ${p.cliente || 'Cliente'}`,
+                    pagamento: p.pagamento || 'DINHEIRO',
+                    valor: Number(p.total || 0),
+                    taxa: Number(p.taxa || 0)
+                };
 
-        // Salva o caixa no Firebase
-        await db.collection('caixa').doc(novoCaixa.id).set(novoCaixa);
-        
-        // Atualiza a lista local de caixa se ela existir
-        if (typeof caixa !== 'undefined') {
-            caixa.unshift(novoCaixa);
-            if (typeof salvarDadosLocal === 'function') salvarDadosLocal();
+                await db.collection('caixa').doc(novoCaixa.id).set(novoCaixa);
+                
+                if (typeof caixa !== 'undefined') {
+                    caixa.unshift(novoCaixa);
+                    if (typeof salvarDadosLocal === 'function') salvarDadosLocal();
+                }
+
+                if (typeof renderizarCozinha === 'function') renderizarCozinha();
+                if (typeof renderizarCaixa === 'function') renderizarCaixa();
+                
+                if (typeof imprimirComanda === 'function') {
+                    imprimirComanda(p);
+                } else if (typeof imprimirComandaPorId === 'function') {
+                    imprimirComandaPorId(p.id);
+                }
+
+            } catch (error) {
+                console.error("Erro ao processar a aceitação do pedido:", error);
+                alert("Erro ao aceitar o pedido. Verifique o console (F12).");
+            }
         }
-
-        // 3. Atualiza as telas e imprime
-        if (typeof renderizarCozinha === 'function') renderizarCozinha();
-        if (typeof renderizarCaixa === 'function') renderizarCaixa();
-        
-        if (typeof imprimirComanda === 'function') {
-            imprimirComanda(p);
-        } else if (typeof imprimirComandaPorId === 'function') {
-            imprimirComandaPorId(p.id);
-        }
-
-        console.log("Pedido aceito e processado com sucesso!");
-
-    } catch (error) {
-        console.error("Erro ao processar a aceitação do pedido:", error);
-        alert("Erro ao aceitar o pedido. Verifique o console (F12).");
-    }
-}
 
         async function recusarPedidoOnline(id) {
-    if (!confirm('Deseja realmente recusar e cancelar este pedido?')) return;
+            if (!confirm('Deseja realmente recusar e cancelar este pedido?')) return;
+            if (!db) return;
 
-    if (!db) {
-        console.error("Banco de dados não inicializado!");
-        return;
-    }
+            const idStr = String(id);
 
-    const idStr = String(id);
+            try {
+                await db.collection('pedidos').doc(idStr).update({
+                    status: 'cancelado'
+                });
 
-    try {
-        // 1. Atualiza o status no Firebase para 'cancelado'
-        await db.collection('pedidos').doc(idStr).update({
-            status: 'cancelado'
-        });
-        console.log("Pedido cancelado/recusado no Firebase:", idStr);
-
-        // 2. Atualiza a lista local de pedidos na memória
-        if (typeof pedidos !== 'undefined') {
-            pedidos = pedidos.map(p => {
-                if (String(p.id) === idStr) {
-                    return { ...p, status: 'cancelado' };
+                if (typeof pedidos !== 'undefined') {
+                    pedidos = pedidos.map(p => {
+                        if (String(p.id) === idStr) {
+                            return { ...p, status: 'cancelado' };
+                        }
+                        return p;
+                    });
+                    
+                    if (typeof salvarDadosLocal === 'function') salvarDadosLocal();
                 }
-                return p;
-            });
-            
-            if (typeof salvarDadosLocal === 'function') {
-                salvarDadosLocal();
+
+                if (typeof renderizarCozinha === 'function') renderizarCozinha();
+
+            } catch (error) {
+                console.error("Erro ao recusar o pedido no Firebase:", error);
+                alert("Erro ao recusar o pedido. Verifique o console (F12).");
             }
         }
-
-        // 3. Atualiza a tela da cozinha para o card sumir
-        if (typeof renderizarCozinha === 'function') {
-            renderizarCozinha();
-        }
-
-        console.log("Pedido recusado com sucesso!");
-
-    } catch (error) {
-        console.error("Erro ao recusar o pedido no Firebase:", error);
-        alert("Erro ao recusar o pedido. Verifique o console (F12).");
-    }
-}
 
         async function mudarStatusPedido(id, novoStatus) {
-    if (!db) {
-        console.error("Banco de dados não inicializado!");
-        return;
-    }
+            if (!db) return;
+            const idStr = String(id);
 
-    const idStr = String(id);
+            try {
+                await db.collection('pedidos').doc(idStr).update({
+                    status: novoStatus
+                });
 
-    try {
-        // 1. Atualiza o status diretamente no Firebase
-        await db.collection('pedidos').doc(idStr).update({
-            status: novoStatus
-        });
-        console.log(`Pedido ${idStr} atualizado para o status: ${novoStatus} no Firebase`);
+                if (typeof pedidos !== 'undefined') {
+                    pedidos = pedidos.map(p => {
+                        if (String(p.id) === idStr) {
+                            return { ...p, status: novoStatus };
+                        }
+                        return p;
+                    });
 
-        // 2. Atualiza a lista local de pedidos na memória
-        if (typeof pedidos !== 'undefined') {
-            pedidos = pedidos.map(p => {
-                if (String(p.id) === idStr) {
-                    return { ...p, status: novoStatus };
+                    if (typeof salvarDadosLocal === 'function') salvarDadosLocal();
                 }
-                return p;
-            });
 
-            if (typeof salvarDadosLocal === 'function') {
-                salvarDadosLocal();
+                if (typeof renderizarCozinha === 'function') renderizarCozinha();
+
+            } catch (error) {
+                console.error("Erro ao alterar o status do pedido no Firebase:", error);
+                alert("Erro ao atualizar o status do pedido. Verifique o console (F12).");
             }
         }
-
-        // 3. Atualiza a tela da cozinha para o card se mover de coluna
-        if (typeof renderizarCozinha === 'function') {
-            renderizarCozinha();
-        }
-
-    } catch (error) {
-        console.error("Erro ao alterar o status do pedido no Firebase:", error);
-        alert("Erro ao atualizar o status do pedido. Verifique o console (F12).");
-    }
-}
 
         function imprimirComandaPorId(id) {
             const pedido = pedidos.find(p => p.id === id);
@@ -2722,87 +3014,128 @@ function imprimirComanda(pedido) {
         }
 
         function verDetalhesPedido(id) {
-    if (!pedidos || pedidos.length === 0) return;
+            if (!pedidos || pedidos.length === 0) return;
 
-    // Converte para string para garantir a compatibilidade do ID
-    const idStr = String(id);
-    const p = pedidos.find(i => String(i.id) === idStr);
-    
-    if (!p) {
-        console.error("Pedido não encontrado para exibir detalhes:", id);
-        return;
-    }
+            const idStr = String(id);
+            const p = pedidos.find(i => String(i.id) === idStr);
+            if (!p) return;
 
-    let htmlItens = '';
-    if (p.itens && Array.isArray(p.itens)) {
-        p.itens.forEach(i => {
-            htmlItens += `<li class="flex justify-between text-[11px] py-1 border-b border-slate-100"><span>${i.qtdCarrinho || 1}x ${i.nome || 'Item'} (${i.tamanho || 'Único'})</span><span class="font-bold">R$ ${(i.totalItem || 0).toFixed(2)}</span></li>`;
-        });
-    }
+            let htmlItens = '';
+            if (p.itens && Array.isArray(p.itens)) {
+                p.itens.forEach(i => {
+                    htmlItens += `<li class="flex justify-between text-[11px] py-1 border-b border-slate-100"><span>${i.qtdCarrinho || 1}x ${i.nome || 'Item'} (${i.tamanho || 'Único'})</span><span class="font-bold">R$ ${(i.totalItem || 0).toFixed(2)}</span></li>`;
+                });
+            }
 
-    // Calcula o subtotal com segurança (Total menos a taxa de entrega)
-    const taxaEntrega = Number(p.taxa || 0);
-    const totalGeral = Number(p.total || 0);
-    const subtotal = totalGeral - taxaEntrega;
+            const taxaEntrega = Number(p.taxa || 0);
+            const totalGeral = Number(p.total || 0);
+            const subtotal = totalGeral - taxaEntrega;
 
-    const html = `
-        <div class="bg-red-50 p-3 rounded-xl border border-red-100 space-y-1">
-            <p class="text-[9px] text-red-600 font-extrabold uppercase tracking-wider">Pedido #${p.numero || '0'}</p>
-            <h4 class="text-sm font-bold text-slate-800">${p.cliente || 'Cliente'}</h4>
-        </div>
-        <div class="space-y-1 pt-1">
-            <p><strong>📞 Telefone:</strong> ${p.tel || 'Não informado'}</p>
-            <p><strong>📍 Endereço:</strong> ${p.end || 'Não informado'}</p>
-        </div>
-        <div class="border-t border-slate-100 pt-2">
-            <p class="font-bold text-[9px] uppercase text-slate-400 mb-1">Itens Solicitados:</p>
-            <ul class="space-y-0.5">${htmlItens}</ul>
-        </div>
-        <div class="border-t border-slate-100 pt-2 space-y-1">
-            <p><strong>Subtotal:</strong> R$ ${subtotal.toFixed(2)}</p>
-            <p><strong>Taxa Entrega:</strong> R$ ${taxaEntrega.toFixed(2)}</p>
-            <p class="text-sm font-extrabold text-emerald-600">Total Final: R$ ${totalGeral.toFixed(2)}</p>
-            <p><strong>Pagamento:</strong> ${p.pagamento || 'DINHEIRO'}</p>
-        </div>
-    `;
+            const html = `
+                <div class="bg-red-50 p-3 rounded-xl border border-red-100 space-y-1">
+                    <p class="text-[9px] text-red-600 font-extrabold uppercase tracking-wider">Pedido #${p.numero || '0'}</p>
+                    <h4 class="text-sm font-bold text-slate-800">${p.cliente || 'Cliente'}</h4>
+                </div>
+                <div class="space-y-1 pt-1">
+                    <p><strong>📞 Telefone:</strong> ${p.tel || 'Não informado'}</p>
+                    <p><strong>📍 Endereço:</strong> ${p.end || 'Não informado'}</p>
+                </div>
+                <div class="border-t border-slate-100 pt-2">
+                    <p class="font-bold text-[9px] uppercase text-slate-400 mb-1">Itens Solicitados:</p>
+                    <ul class="space-y-0.5">${htmlItens}</ul>
+                </div>
+                <div class="border-t border-slate-100 pt-2 space-y-1">
+                    <p><strong>Subtotal:</strong> R$ ${subtotal.toFixed(2)}</p>
+                    <p><strong>Taxa Entrega:</strong> R$ ${taxaEntrega.toFixed(2)}</p>
+                    <p class="text-sm font-extrabold text-emerald-600">Total Final: R$ ${totalGeral.toFixed(2)}</p>
+                    <p><strong>Pagamento:</strong> ${p.pagamento || 'DINHEIRO'}</p>
+                </div>
+            `;
 
-    abrirPainel(`Ficha do Pedido #${p.numero || '0'}`, html);
-}
+            abrirPainel(`Ficha do Pedido #${p.numero || '0'}`, html);
+        }
 
-function abrirPainel(titulo, conteudo) {
-    const elTitulo = document.getElementById('painel-titulo');
-    const elConteudo = document.getElementById('painel-conteudo');
-    const elPainel = document.getElementById('painel-detalhes');
+        function abrirPainel(titulo, conteudo) {
+            const elTitulo = document.getElementById('painel-titulo');
+            const elConteudo = document.getElementById('painel-conteudo');
+            const elPainel = document.getElementById('painel-detalhes');
 
-    if (elTitulo) elTitulo.innerText = titulo;
-    if (elConteudo) elConteudo.innerHTML = conteudo;
-    if (elPainel) elPainel.classList.remove('hidden');
-}
+            if (elTitulo) elTitulo.innerText = titulo;
+            if (elConteudo) elConteudo.innerHTML = conteudo;
+            if (elPainel) elPainel.classList.remove('hidden');
+        }
 
-function fecharPainel() { 
-    const elPainel = document.getElementById('painel-detalhes');
-    if (elPainel) elPainel.classList.add('hidden'); 
-}
-        function lancarDespesa(e) {
+        function fecharPainel() { 
+            const elPainel = document.getElementById('painel-detalhes');
+            if (elPainel) elPainel.classList.add('hidden'); 
+        }
+
+        async function lancarDespesa(e) {
             e.preventDefault();
+            const desc = document.getElementById('desp-desc').value.trim();
+            const valor = parseFloat(document.getElementById('desp-valor').value);
+            const categoria = document.getElementById('desp-cat').value;
+            const modalidade = document.getElementById('desp-modalidade')?.value || 'A_VISTA';
+
+            if (!desc || isNaN(valor) || valor <= 0) {
+                return alert('Preencha a descricao e um valor valido maior que zero.');
+            }
+
+            if (modalidade === 'A_PRAZO') {
+                const vencimento = document.getElementById('desp-vencimento')?.value || '';
+                const meio = document.getElementById('desp-meio')?.value.trim() || '';
+                if (!vencimento) {
+                    return alert('Informe a data de vencimento da despesa a prazo!');
+                }
+
+                const novaAgendada = {
+                    id: String(Date.now()),
+                    criadoEm: obterDataAtualStr(),
+                    descricao: desc,
+                    categoria,
+                    meio,
+                    valor,
+                    vencimento,
+                    status: 'PENDENTE',
+                    pagoEm: null
+                };
+
+                despesasAgendadas.unshift(novaAgendada);
+                salvarDadosLocal();
+                await salvarNoFirebase('despesasAgendadas', novaAgendada.id, novaAgendada);
+
+                document.getElementById('desp-desc').value = '';
+                document.getElementById('desp-valor').value = '';
+                if (document.getElementById('desp-meio')) document.getElementById('desp-meio').value = '';
+
+                atualizarAlertasVencimento();
+                renderizarCaixa();
+                alert(`Despesa agendada para ${formatarDataIsoParaBr(vencimento)}! Voce sera avisado 3 dias antes.`);
+                return;
+            }
+
             const novaDesp = {
-                id: Date.now(),
+                id: String(Date.now()),
                 data: new Date().toLocaleString('pt-BR'),
                 tipo: 'SAIDA',
-                descricao: document.getElementById('desp-desc').value,
-                categoria: document.getElementById('desp-cat').value,
-                valor: parseFloat(document.getElementById('desp-valor').value)
+                descricao: desc,
+                categoria,
+                valor
             };
             caixa.unshift(novaDesp);
             salvarDadosLocal();
-            salvarNoFirebase('caixa', novaDesp.id, novaDesp);
+            await salvarNoFirebase('caixa', novaDesp.id, novaDesp);
 
             renderizarCaixa();
+            atualizarDashboard();
             document.getElementById('desp-desc').value = '';
             document.getElementById('desp-valor').value = '';
         }
 
         function renderizarCaixa(dataFiltroCustom = null) {
+            renderizarDespesasAgendadas();
+            atualizarAlertasVencimento();
+
             let bruto = 0, despesas = 0, taxas = 0;
             let pay = { PIX: 0, CARTAO_CREDITO: 0, CARTAO_DEBITO: 0, DINHEIRO: 0 };
             const tb = document.getElementById('tabela-caixa');
@@ -2844,10 +3177,15 @@ function fecharPainel() {
                 tb.innerHTML = '<tr><td colspan="4" class="px-3 py-4 text-center text-slate-400 italic">Nenhum lancamento encontrado para esta data.</td></tr>';
             }
 
+            const totalAgendadoPendente = (despesasAgendadas || [])
+                .filter(d => d.status !== 'PAGO')
+                .reduce((acc, d) => acc + Number(d.valor || 0), 0);
+
             document.getElementById('caixa-bruto').innerText = `R$ ${bruto.toFixed(2)}`;
             document.getElementById('caixa-despesas').innerText = `R$ ${despesas.toFixed(2)}`;
             document.getElementById('caixa-lucro').innerText = `R$ ${(bruto - despesas).toFixed(2)}`;
-            document.getElementById('caixa-taxas').innerText = `R$ ${taxas.toFixed(2)}`;
+            const elAgPend = document.getElementById('caixa-agendado-pendente');
+            if (elAgPend) elAgPend.innerText = `R$ ${totalAgendadoPendente.toFixed(2)}`;
 
             document.getElementById('pay-pix').innerText = `R$ ${pay.PIX.toFixed(2)}`;
             document.getElementById('pay-credito').innerText = `R$ ${pay.CARTAO_CREDITO.toFixed(2)}`;
