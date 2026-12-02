@@ -495,86 +495,88 @@
                 </section>
 
                 <!-- ABA PDV -->
-                <section id="tab-pdv" class="hidden space-y-4">
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                        <div class="lg:col-span-2 space-y-4">
-                            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-                                <h3 class="text-xs font-bold text-slate-900 mb-2.5">1. Dados do Cliente</h3>
-                                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                                    <input type="text" id="pdv-cliente" placeholder="Nome do Cliente *" class="border border-slate-300 p-2 rounded-lg text-[11px]" required>
-                                    <input type="text" id="pdv-tel" placeholder="Telefone / WhatsApp" class="border border-slate-300 p-2 rounded-lg text-[11px]">
-                                    <input type="text" id="pdv-end" placeholder="Endereco Completo *" class="border border-slate-300 p-2 rounded-lg text-[11px]" required>
+                <section id="tab-pdv" class="hidden">
+                    <div class="flex flex-col md:flex-row md:flex-nowrap gap-3 items-start w-full">
+                        <!-- LADO ESQUERDO (JUNTOS): 1. DADOS DO CLIENTE + 2. ADICIONAR PRODUTOS -->
+                        <div class="flex-1 min-w-0 space-y-2.5 w-full">
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
+                                <h3 class="text-xs font-bold text-slate-900 mb-1.5">1. Dados do Cliente</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <input type="text" id="pdv-cliente" placeholder="Nome do Cliente *" class="border border-slate-300 p-1.5 rounded-lg text-[11px]" required>
+                                    <input type="text" id="pdv-tel" placeholder="Telefone / WhatsApp" class="border border-slate-300 p-1.5 rounded-lg text-[11px]">
+                                    <input type="text" id="pdv-end" placeholder="Endereco Completo *" class="border border-slate-300 p-1.5 rounded-lg text-[11px]" required>
                                 </div>
                             </div>
 
-                            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
-                                <h3 class="text-xs font-bold text-slate-900 border-b border-slate-100 pb-2">2. Adicionar Produtos ao Pedido</h3>
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 space-y-2">
+                                <h3 class="text-xs font-bold text-slate-900 border-b border-slate-100 pb-1">2. Adicionar Produtos ao Pedido</h3>
                                 
-                                <div class="bg-amber-50/60 p-3 rounded-lg border border-amber-200/80">
-                                    <label class="block text-[11px] font-bold text-amber-900 mb-1.5">🥣 Selecionar Cuscuz</label>
-                                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
-                                        <select id="pdv-select-cuscuz" class="md:col-span-2 border border-amber-300 p-2 rounded-lg text-[11px] bg-white"></select>
-                                        <input type="number" id="pdv-qtd-cuscuz" value="1" min="1" class="border border-amber-300 p-2 rounded-lg text-[11px] bg-white">
-                                        <button type="button" onclick="adicionarItemPorSelect('pdv-select-cuscuz', 'pdv-qtd-cuscuz')" class="bg-amber-600 text-white p-2 rounded-lg font-semibold hover:bg-amber-700 transition shadow-sm text-[11px]">+ Add Cuscuz</button>
+                                <div class="bg-amber-50/60 p-2 rounded-lg border border-amber-200/80">
+                                    <label class="block text-[11px] font-bold text-amber-900 mb-1">🥣 Selecionar Cuscuz</label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5">
+                                        <select id="pdv-select-cuscuz" class="sm:col-span-7 border border-amber-300 p-1.5 rounded-lg text-[11px] bg-white"></select>
+                                        <input type="number" id="pdv-qtd-cuscuz" value="1" min="1" class="sm:col-span-2 border border-amber-300 p-1.5 rounded-lg text-[11px] bg-white text-center">
+                                        <button type="button" onclick="adicionarItemPorSelect('pdv-select-cuscuz', 'pdv-qtd-cuscuz')" class="sm:col-span-3 bg-amber-600 text-white p-1.5 rounded-lg font-semibold hover:bg-amber-700 transition shadow-sm text-[11px] whitespace-nowrap">+ Add Cuscuz</button>
                                     </div>
                                 </div>
 
-                                <div class="bg-red-50/60 p-3 rounded-lg border border-red-200/80">
-                                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+                                <div class="bg-red-50/60 p-2 rounded-lg border border-red-200/80">
+                                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
                                         <label class="block text-[11px] font-bold text-red-900">🍲 Selecionar Marmita</label>
                                         <span class="text-[10px] font-semibold text-red-700">Valores padrao: P R$ 24,00 • M R$ 27,00 • G R$ 30,00</span>
                                     </div>
-                                    <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
-                                        <select id="pdv-select-marmita" class="md:col-span-4 border border-red-300 p-2 rounded-lg text-[11px] bg-white"></select>
-                                        <div class="md:col-span-6 grid grid-cols-3 gap-1.5">
-                                            <div class="bg-white border border-red-300 rounded-lg px-2 py-1 flex items-center justify-between gap-1">
-                                                <span class="text-[11px] font-extrabold text-red-900">P</span>
-                                                <input type="number" id="pdv-qtd-marmita-p" min="0" placeholder="0" title="Quantidade tamanho P (R$ 24,00)" class="w-12 border border-red-200 rounded px-1.5 py-0.5 text-[11px] font-bold text-center text-slate-800 bg-red-50/40 focus:outline-none focus:border-red-500">
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center">
+                                        <select id="pdv-select-marmita" class="sm:col-span-5 border border-red-300 p-1.5 rounded-lg text-[11px] bg-white"></select>
+                                        <div class="sm:col-span-4 grid grid-cols-3 gap-1">
+                                            <div class="bg-white border border-red-300 rounded-lg px-1.5 py-1 flex items-center justify-between gap-1">
+                                                <span class="text-[10px] font-extrabold text-red-900">P</span>
+                                                <input type="number" id="pdv-qtd-marmita-p" min="0" placeholder="0" title="Quantidade tamanho P (R$ 24,00)" class="w-9 border border-red-200 rounded px-1 py-0.5 text-[11px] font-bold text-center text-slate-800 bg-red-50/40 focus:outline-none focus:border-red-500">
                                             </div>
-                                            <div class="bg-white border border-red-300 rounded-lg px-2 py-1 flex items-center justify-between gap-1">
-                                                <span class="text-[11px] font-extrabold text-red-900">M</span>
-                                                <input type="number" id="pdv-qtd-marmita-m" min="0" placeholder="0" title="Quantidade tamanho M (R$ 27,00)" class="w-12 border border-red-200 rounded px-1.5 py-0.5 text-[11px] font-bold text-center text-slate-800 bg-red-50/40 focus:outline-none focus:border-red-500">
+                                            <div class="bg-white border border-red-300 rounded-lg px-1.5 py-1 flex items-center justify-between gap-1">
+                                                <span class="text-[10px] font-extrabold text-red-900">M</span>
+                                                <input type="number" id="pdv-qtd-marmita-m" min="0" placeholder="0" title="Quantidade tamanho M (R$ 27,00)" class="w-9 border border-red-200 rounded px-1 py-0.5 text-[11px] font-bold text-center text-slate-800 bg-red-50/40 focus:outline-none focus:border-red-500">
                                             </div>
-                                            <div class="bg-white border border-red-300 rounded-lg px-2 py-1 flex items-center justify-between gap-1">
-                                                <span class="text-[11px] font-extrabold text-red-900">G</span>
-                                                <input type="number" id="pdv-qtd-marmita-g" min="0" placeholder="0" title="Quantidade tamanho G (R$ 30,00)" class="w-12 border border-red-200 rounded px-1.5 py-0.5 text-[11px] font-bold text-center text-slate-800 bg-red-50/40 focus:outline-none focus:border-red-500">
+                                            <div class="bg-white border border-red-300 rounded-lg px-1.5 py-1 flex items-center justify-between gap-1">
+                                                <span class="text-[10px] font-extrabold text-red-900">G</span>
+                                                <input type="number" id="pdv-qtd-marmita-g" min="0" placeholder="0" title="Quantidade tamanho G (R$ 30,00)" class="w-9 border border-red-200 rounded px-1 py-0.5 text-[11px] font-bold text-center text-slate-800 bg-red-50/40 focus:outline-none focus:border-red-500">
                                             </div>
                                         </div>
-                                        <button type="button" onclick="adicionarMarmitaPorSelect()" class="md:col-span-2 bg-red-600 text-white p-2 rounded-lg font-semibold hover:bg-red-700 transition shadow-sm text-[11px]">+ Add Marmita</button>
+                                        <button type="button" onclick="adicionarMarmitaPorSelect()" class="sm:col-span-3 bg-red-600 text-white p-1.5 rounded-lg font-semibold hover:bg-red-700 transition shadow-sm text-[11px] whitespace-nowrap">+ Add Marmita</button>
                                     </div>
                                 </div>
 
-                                <div class="bg-emerald-50/60 p-3 rounded-lg border border-emerald-200/80">
-                                    <label class="block text-[11px] font-bold text-emerald-900 mb-1.5">🍰 Selecionar Sobremesa</label>
-                                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
-                                        <select id="pdv-select-sobremesa" class="md:col-span-2 border border-emerald-300 p-2 rounded-lg text-[11px] bg-white"></select>
-                                        <input type="number" id="pdv-qtd-sobremesa" value="1" min="1" class="border border-emerald-300 p-2 rounded-lg text-[11px] bg-white">
-                                        <button type="button" onclick="adicionarItemPorSelect('pdv-select-sobremesa', 'pdv-qtd-sobremesa')" class="bg-emerald-600 text-white p-2 rounded-lg font-semibold hover:bg-emerald-700 transition shadow-sm text-[11px]">+ Add Sobremesa</button>
+                                <div class="bg-emerald-50/60 p-2 rounded-lg border border-emerald-200/80">
+                                    <label class="block text-[11px] font-bold text-emerald-900 mb-1">🍰 Selecionar Sobremesa</label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5">
+                                        <select id="pdv-select-sobremesa" class="sm:col-span-7 border border-emerald-300 p-1.5 rounded-lg text-[11px] bg-white"></select>
+                                        <input type="number" id="pdv-qtd-sobremesa" value="1" min="1" class="sm:col-span-2 border border-emerald-300 p-1.5 rounded-lg text-[11px] bg-white text-center">
+                                        <button type="button" onclick="adicionarItemPorSelect('pdv-select-sobremesa', 'pdv-qtd-sobremesa')" class="sm:col-span-3 bg-emerald-600 text-white p-1.5 rounded-lg font-semibold hover:bg-emerald-700 transition shadow-sm text-[11px] whitespace-nowrap">+ Add Sobremesa</button>
                                     </div>
                                 </div>
 
-                                <div class="bg-sky-50/60 p-3 rounded-lg border border-sky-200/80">
-                                    <label class="block text-[11px] font-bold text-sky-900 mb-1.5">🥤 Selecionar Bebidas & Outros</label>
-                                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
-                                        <select id="pdv-select-bebida" class="md:col-span-2 border border-sky-300 p-2 rounded-lg text-[11px] bg-white"></select>
-                                        <input type="number" id="pdv-qtd-bebida" value="1" min="1" class="border border-sky-300 p-2 rounded-lg text-[11px] bg-white">
-                                        <button type="button" onclick="adicionarItemPorSelect('pdv-select-bebida', 'pdv-qtd-bebida')" class="bg-sky-600 text-white p-2 rounded-lg font-semibold hover:bg-sky-700 transition shadow-sm text-[11px]">+ Add Bebida</button>
+                                <div class="bg-sky-50/60 p-2 rounded-lg border border-sky-200/80">
+                                    <label class="block text-[11px] font-bold text-sky-900 mb-1">🥤 Selecionar Bebidas & Outros</label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5">
+                                        <select id="pdv-select-bebida" class="sm:col-span-7 border border-sky-300 p-1.5 rounded-lg text-[11px] bg-white"></select>
+                                        <input type="number" id="pdv-qtd-bebida" value="1" min="1" class="sm:col-span-2 border border-sky-300 p-1.5 rounded-lg text-[11px] bg-white text-center">
+                                        <button type="button" onclick="adicionarItemPorSelect('pdv-select-bebida', 'pdv-qtd-bebida')" class="sm:col-span-3 bg-sky-600 text-white p-1.5 rounded-lg font-semibold hover:bg-sky-700 transition shadow-sm text-[11px] whitespace-nowrap">+ Add Bebida</button>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                        <!-- CANTO DIREITO: 3. RESUMO & PAGAMENTO -->
+                        <div class="w-full md:w-80 lg:w-96 flex-shrink-0 bg-white p-3.5 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between md:sticky md:top-2">
                             <div>
-                                <h3 class="text-xs font-bold text-slate-900 mb-2.5">3. Resumo & Pagamento</h3>
+                                <h3 class="text-xs font-bold text-slate-900 mb-2 border-b border-slate-100 pb-1.5">3. Resumo & Pagamento</h3>
                                 <div id="carrinho-itens" class="space-y-1.5 mb-3 max-h-40 overflow-y-auto divide-y divide-slate-100 pr-1">
                                     <p class="text-[11px] text-slate-400 italic">Nenhum produto adicionado.</p>
                                 </div>
 
-                                <div class="border-t border-slate-200 pt-2.5 space-y-1.5">
-                                    <div class="flex justify-between text-[11px] text-slate-600">
+                                <div class="border-t border-slate-200 pt-2 space-y-1.5">
+                                    <div class="flex justify-between text-[11px] text-slate-600 items-center">
                                         <span>Taxa de Entrega (R$):</span>
-                                        <input type="number" id="pdv-taxa" value="6.00" onchange="atualizarTotalPDV()" class="w-16 border border-slate-300 text-right p-1 rounded-md text-[11px]">
+                                        <input type="number" id="pdv-taxa" value="6.00" onchange="atualizarTotalPDV()" class="w-20 border border-slate-300 text-right p-1 rounded-md text-[11px]">
                                     </div>
                                     <div class="flex justify-between text-sm font-extrabold text-slate-900 border-t border-slate-100 pt-2">
                                         <span>Total Pedido:</span>
@@ -582,7 +584,7 @@
                                     </div>
                                 </div>
 
-                                <div class="mt-3 space-y-1.5">
+                                <div class="mt-2.5 space-y-1.5">
                                     <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider">Forma de Pagamento</label>
                                     <select id="pdv-pagamento" onchange="toggleTroco(this.value)" class="w-full border border-slate-300 p-2 rounded-lg text-[11px] bg-white">
                                         <option value="PIX">PIX</option>
@@ -599,7 +601,7 @@
                                 </div>
                             </div>
 
-                            <button onclick="finalizarPedidoPDV()" class="w-full mt-4 bg-emerald-600 text-white py-2.5 rounded-lg font-bold text-xs hover:bg-emerald-700 transition shadow-lg shadow-emerald-600/20">✔ Finalizar, Lancar e Imprimir</button>
+                            <button onclick="finalizarPedidoPDV()" class="w-full mt-3 bg-emerald-600 text-white py-2.5 rounded-lg font-bold text-xs hover:bg-emerald-700 transition shadow-lg shadow-emerald-600/20">✔ Finalizar, Lancar e Imprimir</button>
                         </div>
                     </div>
                 </section>
